@@ -12,3 +12,8 @@ allowBuilds:
   "prisma": true
   "sharp": true
   "unrs-resolver": true
+
+# Security floors for transitive dependencies flagged by `pnpm audit --audit-level=high`
+# (CI "Security Scans" job). Remove an entry once every parent ships the patched range itself.
+overrides:
+  "effect@<3.22.1": "^3.22.1"
