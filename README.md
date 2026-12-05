@@ -98,6 +98,12 @@ bash scripts/setup.sh
 pnpm dev
 ```
 
+Not sure `.env.local` is right? `pnpm env:check` reads it offline and reports placeholders still
+copied from `.env.example`, malformed URLs and Stripe keys, billing without its webhook secret,
+secret keys in browser-exposed `NEXT_PUBLIC_` variables, and empty AI keys (an empty
+`GROQ_API_KEY=""` counts as configured and breaks chat). It never prints a value. Exit code 1
+means the app will not work; add `--production` before a deploy, `--json` for scripts.
+
 Open http://localhost:3000 - you're live.
 
 ### Bonus: MCP-powered development
