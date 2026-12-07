@@ -80,15 +80,20 @@ export async function checkBudget(organizationId: string): Promise<void> {
   if (quota === -1) return;
 
   const usage = await getCurrentPeriodUsage(organizationId);
+
+  // 80% / 100% alerts, dispatched as a "usage.budget_threshold" webhook
+  // event. Each threshold fires at most once per billing period (see
+  // alertBudgetThreshold), and the 100% alert is sent *before* throwing so
+  // the org hears about being cut off rather than only about approaching it.
   if (usage.totalTokens >= quota) {
+    await alertBudgetThreshold(organizationId, usage.totalTokens, quota, 100, usage.periodStart).catch(
+      () => null
+    );
     throw new Error("BUDGET_EXCEEDED");
   }
 
-  // Fire 80% / 100% alerts - dispatched as a "usage.budget_threshold"
-  // webhook event (see alertBudgetThreshold below). The check happens here;
-  // the alert dispatch happens async.
   if (usage.totalTokens >= quota * 0.8) {
-    await alertBudgetThreshold(organizationId, usage.totalTokens, quota).catch(
+    await alertBudgetThreshold(organizationId, usage.totalTokens, quota, 80, usage.periodStart).catch(
       () => null
     );
   }
@@ -293,6 +298,14 @@ export async function getModelUsageBreakdown(
  * same way they do for any other event - WebhookEndpoint.events is a plain
  * string array, there's no central registry to register this event type in.
  *
+ * Once per threshold per billing period: checkBudget() runs on every chat
+ * request, so without this guard every message past 80% sent another
+ * webhook. The dispatcher already records each delivery as a WebhookEvent
+ * row, so a row for this org, event type and `threshold` created since
+ * `periodStart` means the alert was already sent. (If the org has no
+ * subscribed endpoint, no row exists and no webhook goes out either, so
+ * re-checking costs one query and sends nothing.)
+ *
  * Never throws - checkBudget() already wraps this call in `.catch(() =>
  * null)`, but guard here too since a failed alert must never block the
  * chat stream that triggered it.
@@ -300,20 +313,34 @@ export async function getModelUsageBreakdown(
 async function alertBudgetThreshold(
   organizationId: string,
   currentTokens: number,
-  quotaTokens: number
+  quotaTokens: number,
+  threshold: 80 | 100,
+  periodStart: Date
 ): Promise<void> {
-  const percent = Math.round((currentTokens / quotaTokens) * 100);
-
-  console.warn(
-    `[BUDGET ALERT] Org ${organizationId} at ${percent}% of token quota (${currentTokens}/${quotaTokens})`
-  );
-
   try {
+    const alreadySent = await prisma.webhookEvent.findFirst({
+      where: {
+        eventType: "usage.budget_threshold",
+        createdAt: { gte: periodStart },
+        endpoint: { organizationId },
+        payload: { path: ["payload", "threshold"], equals: threshold },
+      },
+      select: { id: true },
+    });
+    if (alreadySent) return;
+
+    const percent = Math.round((currentTokens / quotaTokens) * 100);
+
+    console.warn(
+      `[BUDGET ALERT] Org ${organizationId} reached ${threshold}% of token quota (${currentTokens}/${quotaTokens}, ${percent}%)`
+    );
+
     await dispatchWebhookEvent(organizationId, "usage.budget_threshold", {
       organizationId,
       currentTokens,
       quotaTokens,
       percent,
+      threshold,
     });
   } catch (err) {
     console.error("[BUDGET ALERT] webhook dispatch failed", err);

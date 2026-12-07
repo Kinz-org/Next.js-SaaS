@@ -6,7 +6,7 @@ cycles rather than the easiest one.
 
 **Status (2026-10-14):** items 1–8 (first numbering) are done, and so are items 6 and 7
 (re-numbered: `metering.ts` coverage, done 2026-10-02; `dispatcher.ts` coverage, done
-2026-10-14). Open, in priority order (2026-11-25): item 16, item 17, then item 12 (owner judgment). Items 9, 10, 11, 13, 14 and 15 are done. Item 7 (rate limiting, first numbering) was
+2026-10-14). Open, in priority order (2026-12-07): item 17, then item 12 (owner judgment); item 16 done 2026-12-07. Items 9, 10, 11, 13, 14 and 15 are done. Item 7 (rate limiting, first numbering) was
 done 2026-09-04 but **only for `/api/chat`**; the other three unprotected routes it names are
 still open — see the item for the carried-forward scope note.
 
@@ -397,7 +397,7 @@ or `/\`) and fall back to `/dashboard` otherwise. **Check:** a route test where 
 is `https://evil.example` and `//evil.example` gets a `Location` on the app's own origin, and
 `/dashboard/agents` is kept.
 
-## 16. Budget alerts fire on every request past 80%, and never at 100%   `source: code`
+## 16. ~~Budget alerts fire on every request past 80%, and never at 100%~~ ✅   `source: code`
 
 `src/lib/ai/cost.ts`, `checkBudget()`: once usage is at or above 80% of the quota, every call
 dispatches a `usage.budget_threshold` webhook (one per chat message, no "already alerted this
@@ -407,6 +407,11 @@ subscribe to the event get flooded between 80% and 100% and hear nothing when th
 off. **Check:** unit tests with prisma mocked: two calls at 85% dispatch once per period;
 a call at 100% dispatches a 100% alert and still throws. `cost.ts` is at 4% line coverage.
 
+**Done 2026-12-07:** each threshold (80, 100) now fires once per billing period, deduped
+against the `WebhookEvent` rows the dispatcher already writes (payload carries `threshold`),
+and the 100% alert is sent before `BUDGET_EXCEEDED` is thrown. No schema change.
+`src/lib/ai/cost-budget.test.ts` (7 tests; 4 fail on the old code).
+
 ## 17. `checkBudget()` and `getCurrentPeriodUsage()` can read different subscriptions   `source: code`
 
 Both query `subscription.findFirst({ status in ACTIVE/TRIALING })`, but only
@@ -415,3 +420,22 @@ Both query `subscription.findFirst({ status in ACTIVE/TRIALING })`, but only
 the billing period from the other, so the budget check compares the wrong numbers. **Fix:**
 read the subscription once with an explicit order and pass it down. **Check:** a test with two
 subscriptions returned in different orders gets the newest plan's quota and period.
+
+## 18. Nothing prunes `rate_limit_windows`   `source: code`
+
+`src/lib/rate-limit.ts` upserts one row per org per one-minute window for every org that
+chats, and nothing in `src/`, `scripts/` or `supabase/` ever deletes from the table
+(checked 2026-12-07: no `DELETE FROM rate_limit_windows`, no `rateLimitWindow.delete*`).
+Rows only matter for the current window, so the table grows by up to 1,440 rows per active
+org per day forever. Item 7 noted this as "not done". **Fix:** delete windows older than a
+small margin from an existing cron (`/api/cron/usage-meter` already runs on a schedule) using
+the `@@index([windowStart])` that is already there. **Check:** a unit test with prisma mocked
+that the cron deletes `windowStart < now - margin` and nothing newer.
+
+## 19. `/api/org/switch` has no rate limit   `source: code`
+
+Carried forward from item 7's scope note as its own item so it is not lost. `enforceRateLimit()`
+is only called from `/api/chat`; `src/app/api/org/switch/route.ts` does a membership lookup per
+call with no throttle, so it can be used to probe org ids. Needs a user-id key (the caller may
+have no active org), which is a keying decision: owner judgment on the limit value.
+**Check:** route test that the N+1th switch in a window returns 429.
