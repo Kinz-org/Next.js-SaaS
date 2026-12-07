@@ -36,7 +36,7 @@
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.87",
     "@ai-sdk/google": "^4.0.80",
-    "@ai-sdk/openai": "^4.0.95",
+    "@ai-sdk/openai": "^4.0.129",
     "@ai-sdk/react": "^1.0.0",
     "@hookform/resolvers": "^5.9.1",
     "@lemonsqueezy/lemonsqueezy.js": "^4.0.0",
