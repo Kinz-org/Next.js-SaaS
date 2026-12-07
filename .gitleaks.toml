@@ -13,4 +13,9 @@ regexes = [
   # Hardcoded fake HMAC secret in src/lib/webhooks/signer.test.ts - not a
   # real credential, just high-entropy enough to trip generic-api-key.
   '''test-signing-secret-abc123''',
+  # Fake values in src/lib/env-check.test.ts, used to prove that
+  # `pnpm env:check` never echoes a value. Not real credentials.
+  '''eyJhbGciOiJIUzI1NiJ9\.test''',
+  '''sk_test_SECRETVALUE''',
+  '''sk_live_OTHERSECRET''',
 ]

@@ -29,6 +29,7 @@
     "setup": "bash scripts/setup.sh",
     "webhook:tool": "tsx scripts/webhook-tool.ts",
     "cost:estimate": "tsx scripts/cost-estimate.ts",
+    "env:check": "tsx scripts/env-check.ts",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,css}\"",
     "prepare": "husky"
   },
