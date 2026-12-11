@@ -60,10 +60,11 @@ export async function recordTokenUsage(input: RecordTokenUsageInput): Promise<vo
  * subscription exists (status ACTIVE or TRIALING), that plan's quota applies.
  */
 export async function checkBudget(organizationId: string): Promise<void> {
-  const subscription = await prisma.subscription.findFirst({
-    where: { organizationId, status: { in: ["ACTIVE", "TRIALING"] } },
-    include: { plan: true },
-  });
+  // Read the subscription once and use it for both the quota and the billing
+  // period. Reading it twice (once here, once in getCurrentPeriodUsage) let
+  // an org with two live subscriptions get its quota from one plan and its
+  // period from the other (IMPROVEMENTS item 17).
+  const subscription = await findLiveSubscription(organizationId);
 
   // Determine the applicable quota
   let quota: number;
@@ -79,7 +80,7 @@ export async function checkBudget(organizationId: string): Promise<void> {
   // Unlimited plan
   if (quota === -1) return;
 
-  const usage = await getCurrentPeriodUsage(organizationId);
+  const usage = await usageForSubscription(organizationId, subscription);
 
   // 80% / 100% alerts, dispatched as a "usage.budget_threshold" webhook
   // event. Each threshold fires at most once per billing period (see
@@ -108,11 +109,31 @@ export async function getCurrentPeriodUsage(organizationId: string): Promise<{
   periodStart: Date;
   periodEnd: Date;
 }> {
-  const subscription = await prisma.subscription.findFirst({
+  return usageForSubscription(organizationId, await findLiveSubscription(organizationId));
+}
+
+/**
+ * The org's live (ACTIVE or TRIALING) subscription, with its plan. When there
+ * is more than one (an upgrade that left the old one TRIALING, say), the
+ * newest wins, always: every caller must agree on which one that is.
+ */
+function findLiveSubscription(organizationId: string) {
+  return prisma.subscription.findFirst({
     where: { organizationId, status: { in: ["ACTIVE", "TRIALING"] } },
+    include: { plan: true },
     orderBy: { createdAt: "desc" },
   });
+}
 
+async function usageForSubscription(
+  organizationId: string,
+  subscription: { currentPeriodStart: Date | null; currentPeriodEnd: Date | null } | null
+): Promise<{
+  totalTokens: number;
+  totalCostUsd: number;
+  periodStart: Date;
+  periodEnd: Date;
+}> {
   const periodStart = subscription?.currentPeriodStart ?? startOfMonth(new Date());
   const periodEnd = subscription?.currentPeriodEnd ?? endOfMonth(new Date());
 

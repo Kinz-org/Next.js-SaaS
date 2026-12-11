@@ -6,7 +6,7 @@ cycles rather than the easiest one.
 
 **Status (2026-10-14):** items 1–8 (first numbering) are done, and so are items 6 and 7
 (re-numbered: `metering.ts` coverage, done 2026-10-02; `dispatcher.ts` coverage, done
-2026-10-14). Open, in priority order (2026-12-07): item 17, then item 12 (owner judgment); item 16 done 2026-12-07. Items 9, 10, 11, 13, 14 and 15 are done. Item 7 (rate limiting, first numbering) was
+2026-10-14). Open, in priority order (2026-12-11): item 18, item 19, then item 12 (owner judgment); item 16 done 2026-12-07, item 17 done 2026-12-11. Items 9, 10, 11, 13, 14 and 15 are done. Item 7 (rate limiting, first numbering) was
 done 2026-09-04 but **only for `/api/chat`**; the other three unprotected routes it names are
 still open — see the item for the carried-forward scope note.
 
@@ -412,7 +412,7 @@ against the `WebhookEvent` rows the dispatcher already writes (payload carries `
 and the 100% alert is sent before `BUDGET_EXCEEDED` is thrown. No schema change.
 `src/lib/ai/cost-budget.test.ts` (7 tests; 4 fail on the old code).
 
-## 17. `checkBudget()` and `getCurrentPeriodUsage()` can read different subscriptions   `source: code`
+## 17. ~~`checkBudget()` and `getCurrentPeriodUsage()` can read different subscriptions~~ ✅   `source: code`
 
 Both query `subscription.findFirst({ status in ACTIVE/TRIALING })`, but only
 `getCurrentPeriodUsage()` adds `orderBy: { createdAt: "desc" }`. With two live subscriptions
@@ -420,6 +420,11 @@ Both query `subscription.findFirst({ status in ACTIVE/TRIALING })`, but only
 the billing period from the other, so the budget check compares the wrong numbers. **Fix:**
 read the subscription once with an explicit order and pass it down. **Check:** a test with two
 subscriptions returned in different orders gets the newest plan's quota and period.
+
+- [x] Done (done 2026-12-11): `checkBudget()` now reads the newest live subscription once
+  (`findLiveSubscription()`, `orderBy: { createdAt: "desc" }`) and computes usage over that
+  same subscription's period; `getCurrentPeriodUsage()` uses the same lookup. Covered by
+  `src/lib/ai/cost-subscription.test.ts` (both storage orders).
 
 ## 18. Nothing prunes `rate_limit_windows`   `source: code`
 
