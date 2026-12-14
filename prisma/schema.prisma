@@ -440,7 +440,7 @@ model RateLimitWindow {
   // over exactly these three columns.
   @@unique([organizationId, bucket, windowStart])
   @@index([organizationId])
-  // Supports pruning elapsed windows (no pruning job is wired up yet).
+  // Supports pruning elapsed windows (pruneRateLimitWindows, nightly cron).
   @@index([windowStart])
   @@map("rate_limit_windows")
 }

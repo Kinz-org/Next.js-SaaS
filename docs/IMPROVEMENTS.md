@@ -6,7 +6,7 @@ cycles rather than the easiest one.
 
 **Status (2026-10-14):** items 1–8 (first numbering) are done, and so are items 6 and 7
 (re-numbered: `metering.ts` coverage, done 2026-10-02; `dispatcher.ts` coverage, done
-2026-10-14). Open, in priority order (2026-12-11): item 18, item 19, then item 12 (owner judgment); item 16 done 2026-12-07, item 17 done 2026-12-11. Items 9, 10, 11, 13, 14 and 15 are done. Item 7 (rate limiting, first numbering) was
+2026-10-14). Open, in priority order (2026-12-14): item 19, then item 12 (owner judgment); item 16 done 2026-12-07, item 17 done 2026-12-11, item 18 done 2026-12-14. Items 9, 10, 11, 13, 14 and 15 are done. Item 7 (rate limiting, first numbering) was
 done 2026-09-04 but **only for `/api/chat`**; the other three unprotected routes it names are
 still open — see the item for the carried-forward scope note.
 
@@ -426,7 +426,7 @@ subscriptions returned in different orders gets the newest plan's quota and peri
   same subscription's period; `getCurrentPeriodUsage()` uses the same lookup. Covered by
   `src/lib/ai/cost-subscription.test.ts` (both storage orders).
 
-## 18. Nothing prunes `rate_limit_windows`   `source: code`
+## 18. ~~Nothing prunes `rate_limit_windows`~~ ✅   `source: code`
 
 `src/lib/rate-limit.ts` upserts one row per org per one-minute window for every org that
 chats, and nothing in `src/`, `scripts/` or `supabase/` ever deletes from the table
@@ -436,6 +436,13 @@ org per day forever. Item 7 noted this as "not done". **Fix:** delete windows ol
 small margin from an existing cron (`/api/cron/usage-meter` already runs on a schedule) using
 the `@@index([windowStart])` that is already there. **Check:** a unit test with prisma mocked
 that the cron deletes `windowStart < now - margin` and nothing newer.
+
+- [x] Done (done 2026-12-14): `pruneRateLimitWindows()` in `src/lib/rate-limit.ts` deletes
+  windows older than `RATE_LIMIT_RETENTION_MS` (1 hour; refuses anything shorter than one
+  window), called from the nightly `/api/cron/usage-meter` after the rollup. A prune failure
+  is logged and reported as `rateLimitWindowsPruned: null` without failing the rollup.
+  Covered by `src/lib/rate-limit-prune.test.ts` and `src/app/api/cron/usage-meter/route.test.ts`
+  (6 of 7 tests fail on the old code).
 
 ## 19. `/api/org/switch` has no rate limit   `source: code`
 

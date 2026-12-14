@@ -184,3 +184,38 @@ export async function enforceChatRateLimit(
     now,
   });
 }
+
+/**
+ * How long elapsed windows are kept before `pruneRateLimitWindows()` deletes
+ * them. Only the current window is ever read, so anything older is dead
+ * weight; the margin just leaves room for clock skew between processes and
+ * keeps the last hour around for anyone debugging a 429.
+ */
+export const RATE_LIMIT_RETENTION_MS = 60 * 60_000;
+
+/**
+ * Delete `rate_limit_windows` rows whose window started before
+ * `now - retentionMs`. Without this the table gains one row per org per
+ * bucket per minute of activity, forever. Called from the nightly
+ * `/api/cron/usage-meter` job; uses the `@@index([windowStart])`.
+ *
+ * Returns the number of rows deleted.
+ */
+export async function pruneRateLimitWindows(
+  now: Date = new Date(),
+  retentionMs: number = RATE_LIMIT_RETENTION_MS
+): Promise<number> {
+  if (!Number.isFinite(retentionMs) || retentionMs < RATE_LIMIT_WINDOW_MS) {
+    // A retention shorter than one window would delete the window that is
+    // still counting, which silently resets every org's limit.
+    throw new AppError(
+      "INTERNAL",
+      `Rate limit retention must be at least one window (${RATE_LIMIT_WINDOW_MS}ms)`
+    );
+  }
+  const cutoff = new Date(now.getTime() - retentionMs);
+  const { count } = await prisma.rateLimitWindow.deleteMany({
+    where: { windowStart: { lt: cutoff } },
+  });
+  return count;
+}
