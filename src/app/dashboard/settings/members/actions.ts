@@ -82,6 +82,16 @@ export async function removeMemberAction(formData: FormData): Promise<void> {
   const orgId = await requireActiveOrgId();
   const membershipId = formData.get("id") as string;
 
+  // The caller must be allowed to remove members in the active org. Without
+  // this, any member (a VIEWER included) could post this form and remove any
+  // non-owner member - the page hiding the button is not a check.
+  const callerMembership = await prisma.membership.findUnique({
+    where: { userId_organizationId: { userId: session.user.id, organizationId: orgId } },
+  });
+  if (!callerMembership || !can(callerMembership.role, "members:remove")) {
+    throw new Error("You do not have permission to remove members");
+  }
+
   const targetMembership = await prisma.membership.findUnique({
     where: { id: membershipId },
   });

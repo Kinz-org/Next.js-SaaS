@@ -6,13 +6,14 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { formatRelativeTime } from "@/lib/utils";
 import { Trash2 } from "lucide-react";
+import { can } from "@/lib/auth/rbac";
 import { removeMemberAction } from "./actions";
 import { InviteForm } from "./invite-form";
 
 export const dynamic = "force-dynamic";
 
 export default async function MembersPage() {
-  await requireUser();
+  const session = await requireUser();
   const orgId = await getActiveOrgId();
   if (!orgId) return null;
 
@@ -21,6 +22,8 @@ export default async function MembersPage() {
     include: { user: true },
     orderBy: { createdAt: "asc" },
   });
+  const callerRole = memberships.find((m) => m.userId === session.user.id)?.role;
+  const canRemove = callerRole !== undefined && can(callerRole, "members:remove");
 
   const invitations = await prisma.invitation.findMany({
     where: { organizationId: orgId, acceptedAt: null },
@@ -62,7 +65,7 @@ export default async function MembersPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <Badge variant={m.role === "OWNER" ? "default" : "secondary"}>{m.role}</Badge>
-                  {m.role !== "OWNER" && (
+                  {canRemove && m.role !== "OWNER" && (
                     <form action={removeMemberAction}>
                       <input type="hidden" name="id" value={m.id} />
                       <Button type="submit" size="sm" variant="outline">
