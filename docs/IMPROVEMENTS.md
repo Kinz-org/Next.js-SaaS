@@ -6,7 +6,7 @@ cycles rather than the easiest one.
 
 **Status (2026-10-14):** items 1–8 (first numbering) are done, and so are items 6 and 7
 (re-numbered: `metering.ts` coverage, done 2026-10-02; `dispatcher.ts` coverage, done
-2026-10-14). Open, in priority order (2026-12-14): item 19, then item 12 (owner judgment); item 16 done 2026-12-07, item 17 done 2026-12-11, item 18 done 2026-12-14. Items 9, 10, 11, 13, 14 and 15 are done. Item 7 (rate limiting, first numbering) was
+2026-10-14). Open, in priority order (2026-12-18): item 21, item 22, then items 19 and 12 (both need owner judgment); item 16 done 2026-12-07, item 17 done 2026-12-11, item 18 done 2026-12-14, item 20 done 2026-12-18. Items 9, 10, 11, 13, 14 and 15 are done. Item 7 (rate limiting, first numbering) was
 done 2026-09-04 but **only for `/api/chat`**; the other three unprotected routes it names are
 still open — see the item for the carried-forward scope note.
 
@@ -451,3 +451,45 @@ is only called from `/api/chat`; `src/app/api/org/switch/route.ts` does a member
 call with no throttle, so it can be used to probe org ids. Needs a user-id key (the caller may
 have no active org), which is a keying decision: owner judgment on the limit value.
 **Check:** route test that the N+1th switch in a window returns 429.
+
+## 20. ~~Any member, a VIEWER included, can remove other members~~ ✅   `source: code`
+
+`src/app/dashboard/settings/members/actions.ts`, `removeMemberAction()`: checks that the
+target membership is in the active org and is not the OWNER, but never checks the caller's
+role. `inviteMemberAction()` right above it requires `members:invite`; removal had no
+equivalent, and the members page renders the remove button for every viewer. A VIEWER can
+post the form (or call the Server Action directly) and remove any ADMIN or MEMBER.
+**Fix:** look up the caller's membership in the active org and require `members:remove`
+(ADMIN has it through `members:*`, OWNER through `*`). **Check:** action test where a VIEWER
+or MEMBER is refused and nothing is deleted; ADMIN and OWNER still succeed.
+
+- [x] Done (done 2026-12-18): `removeMemberAction()` now throws "You do not have permission
+  to remove members" unless the caller's membership in the active org has `members:remove`;
+  the members page hides the remove button from roles without it. Covered by
+  `src/app/dashboard/settings/members/actions.test.ts` (8 tests, real RBAC policy; 4 fail on
+  the old code).
+
+## 21. `/api/auth/callback` and the login page trust `?redirect=` (open redirect, `javascript:` on login)   `source: code`
+
+Item 15 fixed `/api/org/switch` with `safeRedirectPath()`, but two other places take the same
+parameter raw. `src/app/api/auth/callback/route.ts` does
+`NextResponse.redirect(new URL(redirect, req.url))`, so `?redirect=https://evil.example`
+lands a freshly signed-in user off-site. `src/app/login/page.tsx` does
+`window.location.href = redirect` after a password sign-in and forwards the same value into
+the OAuth `redirectTo`, so `/login?redirect=javascript:...` runs script on this origin once
+the user signs in. **Fix:** pass both through `safeRedirectPath()` (`src/lib/http/safe-redirect.ts`)
+with the request URL / `window.location.origin` as base. **Check:** a callback route test like
+`src/app/api/org/switch/route.test.ts` (absolute, `//`, `/\` and `javascript:` targets end on
+the app's own origin at `/dashboard`; `/dashboard/agents?tab=new` is kept).
+
+## 22. GDPR erasure writes its audit row outside the transaction   `source: code`
+
+`src/lib/gdpr/deletion.ts`, step 6 calls `audit()` inside `prisma.$transaction(async (tx) => …)`,
+but `audit()` (`src/lib/audit/logger.ts`) writes with the global `prisma` client, not `tx`.
+The row is committed on its own connection, so if step 7 (`tx.user.update`) or the commit
+fails, the transaction rolls back but the audit log still says the user was erased for
+`gdpr_right_to_erasure`. The module header promises "fully-erased state or the original state".
+**Fix:** let `audit()` accept an optional client (default `prisma`) and pass `tx` from
+`deleteUserData()`, keeping its never-throws contract for other callers. **Check:** in
+`src/lib/gdpr/deletion.test.ts`, assert the audit row is written through the transaction client
+(and not the global client) and is absent when a later step throws.
