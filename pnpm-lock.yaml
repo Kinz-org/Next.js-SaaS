@@ -19,10 +19,10 @@ importers:
         version: 4.0.80(zod@4.6.7)
       '@ai-sdk/openai':
         specifier: ^4.0.129
-        version: 4.0.140(zod@4.6.7)
+        version: 4.0.136(zod@4.6.7)
       '@ai-sdk/react':
-        specifier: ^1.0.0
-        version: 1.2.12(react@19.3.1)(zod@4.6.7)
+        specifier: ^4.0.203
+        version: 4.0.203(react@19.3.1)(zod@4.6.7)
       '@hookform/resolvers':
         specifier: ^5.9.1
         version: 5.9.1(@standard-schema/spec@1.1.0)(ajv@8.20.0)(effect@3.22.6)(react-hook-form@7.89.0(@types/react@19.3.3)(react@19.3.1))(valibot@1.4.2(typescript@6.0.3))(zod@4.6.7)
@@ -70,7 +70,7 @@ importers:
         version: 1.3.7(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-tabs':
         specifier: ^1.2.1
-        version: 1.2.6(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
+        version: 1.2.4(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-toast':
         specifier: ^1.3.1
         version: 1.3.1(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
@@ -222,6 +222,12 @@ packages:
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
+  '@ai-sdk/gateway@4.0.169':
+    resolution: {integrity: sha512-kmhZXPQdMI4cAFL7S8BCJ2O2jlVmbbhzLqg4gGbdhfGXc3mT32fx/VjMZSZxqvjcXi5t+rag57mpkSKP5os7ew==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      zod: ^3.25.76 || ^4.1.8
+
   '@ai-sdk/gateway@4.0.87':
     resolution: {integrity: sha512-6wJmX/D5OO7tvDJbtFdXdBuRt8AkCnW+FLK+W35UHe/tHgolAa4hclXtJcMSYnlTDy/t5DNRgdesVaoMXtwzow==}
     engines: {node: '>=22'}
@@ -234,17 +240,17 @@ packages:
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
-  '@ai-sdk/openai@4.0.140':
-    resolution: {integrity: sha512-mfNSxGOuOhqcFXrHISWZTGFn05h+/TT8wL2K6oO3oBopyFC/9dqkZpdhcXsZaMAwl1Dk+KTGwZQqkxwR8AWlVw==}
+  '@ai-sdk/mcp@2.0.116':
+    resolution: {integrity: sha512-EBK+RR6QVcDRVnsiIOeGOQxBi3D79cnGYOMMCdmjZIPWMr/70Cfsn4XcOze+E5+9kwqlsv0NhZOxiPYCmkAEag==}
     engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
-  '@ai-sdk/provider-utils@2.2.8':
-    resolution: {integrity: sha512-fqhG+4sCVv8x7nFzYnFo19ryhAa3w096Kmc3hWxMQfW/TubPOmt3A6tYZhl4mUfQWWQMsuSkLrtjlWuXBVSGQA==}
-    engines: {node: '>=18'}
+  '@ai-sdk/openai@4.0.136':
+    resolution: {integrity: sha512-ivbQakuvInsF5F9Sid/Sn8OceUTTYK2wGz1Z+g/vJdA3Wvqmuq7Xf8pgGIqOW1JkWKgV5J3huqiZII+UnjPlDw==}
+    engines: {node: '>=22'}
     peerDependencies:
-      zod: ^3.23.8
+      zod: ^3.25.76 || ^4.1.8
 
   '@ai-sdk/provider-utils@5.0.45':
     resolution: {integrity: sha512-gLuaCups8OCIRz3eO6WWz5op7VLYNNtFzyH0sWUr0FE9v7cTxR0qxDpQdrKnGcql+9WWttobjnZsJVsuEbsPQQ==}
@@ -264,15 +270,11 @@ packages:
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
-  '@ai-sdk/provider-utils@5.0.96':
-    resolution: {integrity: sha512-/Yj9xAWB2n/hC5PGYnQZJwahxo0Q5/oTbyX59AC8bscProOFbJ9flhFHHy0iaY/bWifKSziaeZYeimqn0EY5Rg==}
+  '@ai-sdk/provider-utils@5.0.93':
+    resolution: {integrity: sha512-wPd8qMulxy9ygjbJjycHeHtg+OdhaAmWICojEt/PpHwmU8wBvSdMuULcYmh7TRyfed9YoHLrRYmWgbBGJydSWQ==}
     engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
-
-  '@ai-sdk/provider@1.1.3':
-    resolution: {integrity: sha512-qZMxYJ0qqX/RfnuIaab+zp8UAeJn/ygXXAffR5I4N0n1IrvA6qBsjc8hXLmBiMV2zoXlifkacF7sEFnYnjBcqg==}
-    engines: {node: '>=18'}
 
   '@ai-sdk/provider@4.0.17':
     resolution: {integrity: sha512-VYMBxIQdcHqbIf1j+YZlI9Ati6LZ4wJe0GGd4z4a5H/KxTggjeOiyaVYTnfF7LHZK5jMQ+rofmzz4QPqf++NUw==}
@@ -286,25 +288,15 @@ packages:
     resolution: {integrity: sha512-C6ylMuAXjgqKJllp6ODIJwUltK/tm3ZmIj4V2fqENP3Y8gif2DyeJSsTcDwFrXppgEKcrBisi/BWx2tYeoeCAw==}
     engines: {node: '>=22'}
 
-  '@ai-sdk/provider@4.0.43':
-    resolution: {integrity: sha512-DjOYOdZ3dzi5aexmgNpea2TXVOCFqgnfpMmOovSzo8QOXwVLHI4PiG6Xm6YPL283bcPzJ/lfv1QTtdD0HnzTmg==}
+  '@ai-sdk/provider@4.0.41':
+    resolution: {integrity: sha512-C2Wb6SWavyql/QIN08f0DQy6h+1RPTIg9ux0t4WTb6t8DI12M30Lwg1lEGJ/WpLUu2Kclnt1jbex8B39tP0BZQ==}
     engines: {node: '>=22'}
 
-  '@ai-sdk/react@1.2.12':
-    resolution: {integrity: sha512-jK1IZZ22evPZoQW3vlkZ7wvjYGYF+tRBKXtrcolduIkQ/m/sOAVcVeVDUDvh1T91xCnWCdUGCPZg2avZ90mv3g==}
-    engines: {node: '>=18'}
+  '@ai-sdk/react@4.0.203':
+    resolution: {integrity: sha512-RmM0dSVFQ0GRTbHAQshG9xSpBM8mCjnvZIMH4kQQjlUNq3Jmj589QcxAdxZ+HyLXp+5tyksUwbxgEdvyM+MOQQ==}
+    engines: {node: '>=22'}
     peerDependencies:
-      react: ^18 || ^19 || ^19.0.0-rc
-      zod: ^3.23.8
-    peerDependenciesMeta:
-      zod:
-        optional: true
-
-  '@ai-sdk/ui-utils@1.2.11':
-    resolution: {integrity: sha512-3zcwCc8ezzFlwp3ZD15wAPjf2Au4s3vAbKsXQVyhxODHcmu0iyPO2Eua6D/vicq/AUm/BAo60r97O6HU+EI0+w==}
-    engines: {node: '>=18'}
-    peerDependencies:
-      zod: ^3.23.8
+      react: ^18 || ~19.0.1 || ~19.1.2 || ^19.2.1
 
   '@alloc/quick-lru@5.2.0':
     resolution: {integrity: sha512-UrcABB+4bUrFABwbluTIBErXwvbsU/V7TZWfmbgJfbkwiBuziS9gxdODUyuiecfdGQ85jglMW6juS3+z5TsKLw==}
@@ -348,8 +340,16 @@ packages:
     resolution: {integrity: sha512-iY5lvqFhfgMXp4o4zWads4NvQZXizBxzCoADPOgFMcMwk1XefAdBJbc9i1y94aflY57lokjOjRTa3AOOW9R7BQ==}
     engines: {node: '>=6.9.0'}
 
+  '@babel/helper-string-parser@7.29.20':
+    resolution: {integrity: sha512-sPRQqeKNPZPktD7DhGmytVyH0Ay2SSAMww5db18ElaHSYjeQAJU6sDteBQSNRK9lJyOMPReVD5AzsFDAE2vhew==}
+    engines: {node: '>=6.9.0'}
+
   '@babel/helper-validator-identifier@7.29.17':
     resolution: {integrity: sha512-AG+olLB+teKhkQ2WYJeaZqJwNLjtWTz1waQIP/tEYITzVzpdHLP7IXx2c/bH2JTsNCgvWlkqdCv91xcb8lul8Q==}
+    engines: {node: '>=6.9.0'}
+
+  '@babel/helper-validator-identifier@7.29.20':
+    resolution: {integrity: sha512-k1kpe/n+l8pQW3pgxjRZQbnesfk1DSQpVV7pQ98VEe0EtK4LD79cFg576z6epzA/5WsKv5Gm866TD2tkH2+kvA==}
     engines: {node: '>=6.9.0'}
 
   '@babel/helper-validator-option@7.29.7':
@@ -362,6 +362,11 @@ packages:
 
   '@babel/parser@7.29.17':
     resolution: {integrity: sha512-I+0olVqWMm9bimQJc/5B3jn1nivNDXtnMtDVs07XdHzZLcWa2N/mlCTPmAsQg95QcKoXSuFD2Yz4fwdtoyk7DQ==}
+    engines: {node: '>=6.0.0'}
+    hasBin: true
+
+  '@babel/parser@7.29.20':
+    resolution: {integrity: sha512-hp/uLQa2Si2A8J2gOh0q6rWHuJq3krhqPS9NiTUKj4VNZrnvNd+Dicy+Ot0uJTVKc63XLZnny0Rg9KdUZLvHKQ==}
     engines: {node: '>=6.0.0'}
     hasBin: true
 
@@ -380,6 +385,10 @@ packages:
 
   '@babel/types@7.29.17':
     resolution: {integrity: sha512-kzo3lZUbI0gARA4QvhmOTH/aws2SrZ880ECQRIjPPSrdfBM0bZCkj1U7UN2fB0GNeXayqCiLVXa2+1jAhn377Q==}
+    engines: {node: '>=6.9.0'}
+
+  '@babel/types@7.29.20':
+    resolution: {integrity: sha512-Ba/6lOf3owPUZdMZL2e28M8VRCJ9MTC8Kni0sIdTAneihvp+frPRIuVDBMktmpx2Wpk74ZH7OYQ+SZq+KN58Kg==}
     engines: {node: '>=6.9.0'}
 
   '@babel/types@7.29.8':
@@ -1388,8 +1397,8 @@ packages:
       '@types/react-dom':
         optional: true
 
-  '@radix-ui/react-collection@1.2.4':
-    resolution: {integrity: sha512-bBU82C4p/W2L7+Cvd7oNfphJkEH10+4VrvEUfCdeBUz30uKkSd/H76wfv5+o0433Pgd0LEgU9EBsDGcaLk6ijA==}
+  '@radix-ui/react-collection@1.2.3':
+    resolution: {integrity: sha512-ByuDXrnXmEkaOj+eKZ5BnABpbedXP8Vr5fqjaOxqqWJjyDL/3/aI+tXldG56M3xYgW2rwDYryFlVLOG5c31NQA==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -1631,8 +1640,8 @@ packages:
       '@types/react':
         optional: true
 
-  '@radix-ui/react-id@1.1.7':
-    resolution: {integrity: sha512-ICEg/x/GDpc8SP9eG2ToFr9Ah9FWP6hUUwdmFwV4Hal+ZThoC5jjfruWMt17T9RJXnRxDajoJKR+D+f/xplgkQ==}
+  '@radix-ui/react-id@1.1.6':
+    resolution: {integrity: sha512-JUdaGKOeSt6TbL9rVYQbG4Dvfm84fmbUUS6caYo9D98TNXCNqc2bcpYjfp7NvVAE44cZVM4r/PiTV8cOqUOOOw==}
     peerDependencies:
       '@types/react': '*'
       react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
@@ -1731,8 +1740,8 @@ packages:
       '@types/react-dom':
         optional: true
 
-  '@radix-ui/react-presence@1.1.15':
-    resolution: {integrity: sha512-Dafy9Bwk5FunY//hhwzesMDEcxHJhih0I3JNNutxEmSUj60sm+J6nsxLB071LY34n0n9J+F5khxuLUU2VJ40MQ==}
+  '@radix-ui/react-presence@1.1.13':
+    resolution: {integrity: sha512-+a0yHItzfR+mFM/N1G1LYyEXajSVL2g7tRXkhsITErBOQlvy+ggor3bT7NEBywnXtPTI23ifPmrpvzavV2BAxg==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -1809,8 +1818,8 @@ packages:
       '@types/react-dom':
         optional: true
 
-  '@radix-ui/react-primitive@2.2.4':
-    resolution: {integrity: sha512-Q5UwgP/iJhukWCtm4w2X7TdpecryJe8cEybAFf3bceXZX06sLECO21ekOeZJlFsVEE5lKC3p8av8t/06nH+a8Q==}
+  '@radix-ui/react-primitive@2.2.3':
+    resolution: {integrity: sha512-ZjzQ6DzzYzcdRDYq9IuA5sjee7PN+a0/WvFzfTuhrWk8KVSZzheX+9FKi5gytinF0WDf72LLP5xlyDg6dlduIg==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -1835,8 +1844,8 @@ packages:
       '@types/react-dom':
         optional: true
 
-  '@radix-ui/react-roving-focus@1.2.6':
-    resolution: {integrity: sha512-Prt9aTGsmgtTnpx/K2i2kzjNIrn7S4FQJi/TqHkG9s8xxNXFEAKTH3tNkcK2zoww1avePFAYmKT8c9oukwhLlg==}
+  '@radix-ui/react-roving-focus@1.2.4':
+    resolution: {integrity: sha512-cTpX2Jn+4yZGh6fzwkylUbufCDiGVYPbnyT/fF6EnK0+LAnJWgn+J1tzDSfi9jP9chqpmRmrpLVo1HbYiWV8Uw==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -1910,8 +1919,8 @@ packages:
       '@types/react':
         optional: true
 
-  '@radix-ui/react-slot@1.5.4':
-    resolution: {integrity: sha512-S6syyy1ZBPCbkySPhdIPZ+3KrtQbghub6CE8tqioQr91yp7plc14vmv3tz28JPQrVk1mMxu24ypfFQCT5u1tIg==}
+  '@radix-ui/react-slot@1.5.3':
+    resolution: {integrity: sha512-PUCzX7PM79VFt+jMLiZGZc6zUYrslrWvUt6aqDZJmH8/5Jlt4rio6ctY7IReD3Uyjn8wW11xorBuwX8bvbxL1Q==}
     peerDependencies:
       '@types/react': '*'
       react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
@@ -1932,8 +1941,8 @@ packages:
       '@types/react-dom':
         optional: true
 
-  '@radix-ui/react-tabs@1.2.6':
-    resolution: {integrity: sha512-1PpxGhM5tZ6dJqG658CvoYdNOq+wv3FGG7H3s+n/sFbYomfx+0roytuVkRhAosR6FLtp6nUXtc7VzF+Ur0LadA==}
+  '@radix-ui/react-tabs@1.2.4':
+    resolution: {integrity: sha512-1L51LJC48PLr4B31EUrdAIW0DeR1zsCujrpLzgJFai2OePAd+kflwiHgLB+2f71By87Y7B67BxK6ImFv3C/VkA==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -2047,8 +2056,8 @@ packages:
       '@types/react':
         optional: true
 
-  '@radix-ui/react-use-controllable-state@1.3.4':
-    resolution: {integrity: sha512-XdX6TtG8LuSpRZ75rYPGA4TYsbzLumT6pmyc7TF3Bv8CroWeYpeYRoVWCx+MzzGn1RHp4h0kV6xkfCVle1zHmw==}
+  '@radix-ui/react-use-controllable-state@1.3.3':
+    resolution: {integrity: sha512-7fhMFU/cH0C/37Uxa5uXQ7OBy/Je7qDEcDI/gjldG9fasI/hDZp/tpXdY9LVLrUh41WFpT6UvbcjnAdoClDTAA==}
     peerDependencies:
       '@types/react': '*'
       react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
@@ -2198,8 +2207,8 @@ packages:
   '@radix-ui/rect@1.1.3':
     resolution: {integrity: sha512-JtyZR+mqgBibTo8xea3B6ZRmzZiM/YeVBtUkas6zMuXjAlfIFIW2FgqeM9eLyvEaYX66vr6DJMK+4U6LV0KhNw==}
 
-  '@radix-ui/utils@0.0.6':
-    resolution: {integrity: sha512-gfiIWTTtCgsc9NdT89uJy7FVFpWQrmDUkhM1sPrT4t3EXuNTUzUH7g2HoLm3VH8IMOFoBCQ6E5bM8UMtIl+vzQ==}
+  '@radix-ui/utils@0.0.5':
+    resolution: {integrity: sha512-oWD8ir4kwvjnW3Qk6NJLRSYxnzZeQWuLX1uGu5X3RR3IXMoGIGRipKLoVAXpYE0AGjZIs3rIQI/LTjN+7/ZmeA==}
     peerDependencies:
       '@types/react': '*'
       '@types/react-dom': '*'
@@ -2226,141 +2235,146 @@ packages:
       react-redux:
         optional: true
 
-  '@rollup/rollup-android-arm-eabi@4.62.2':
-    resolution: {integrity: sha512-6o7ZLZK+BeenkZCFNDXqpbjw9bD6nuWonvS/lwQJp7NoVVxm6p3qE7qQ5jGuBjiFsgvqjD8mZAU5oWxTmbOeOg==}
+  '@rollup/rollup-android-arm-eabi@4.71.1':
+    resolution: {integrity: sha512-fjrqCsxCK3mDnavo+hryrEbNpQFq2OzxPdYRPbJMnZ6462VKyv2Y+z8fWh/CZq+ET/vFmluDCRn8qkxt3ZpPUQ==}
     cpu: [arm]
     os: [android]
 
-  '@rollup/rollup-android-arm64@4.62.2':
-    resolution: {integrity: sha512-BaH7BllCACHoH1LguOU56UItGfUWjujlO65kS9LAodViaN4bwIKd7oeW/ZHJ/4ljr/7MIiENnNy3HJ0zXv8Zkw==}
+  '@rollup/rollup-android-arm64@4.71.1':
+    resolution: {integrity: sha512-iKhyIycmVFTY0brmT7Ht/LzO4yUQQdKowWI7CXpjGXX4RmD7NpifO158LbEneDuOKVnjXCxbBahuNV/CG+oAdg==}
     cpu: [arm64]
     os: [android]
 
-  '@rollup/rollup-darwin-arm64@4.62.2':
-    resolution: {integrity: sha512-v39RCCvj4He82I9sFmk+M1VZ0PLM9sfsLVikjfx2hYBNALhrrOR2D3JjQA6AhlaSOgcR+RzrKY7e1+bT6SUO/A==}
+  '@rollup/rollup-android-x64@4.71.1':
+    resolution: {integrity: sha512-73+KsBIRg5Q7C8G88LV4kyj5ZNKBa7iUim2/GwcsH3rCUIlDQSORU9DfPvjx2NZhVB1fQBoTxrVOUigS3jcjiQ==}
+    cpu: [x64]
+    os: [android]
+
+  '@rollup/rollup-darwin-arm64@4.71.1':
+    resolution: {integrity: sha512-FHyAoBKingANmbD/b0Wjq9MxK4oy3x2j/0ewMthgyG06A44gb7h+BZIVw34hmSvlJdmjxYUWgHfqYSSzw6fqRQ==}
     cpu: [arm64]
     os: [darwin]
 
-  '@rollup/rollup-darwin-x64@4.62.2':
-    resolution: {integrity: sha512-yl0y2vq3S3lHeuXhEdss6TWfKW8vkujImO12tn4ZkG/4oghr09LvdYm2RElVjokTQiUvDUGXLGsYeLqUMCKpGA==}
+  '@rollup/rollup-darwin-x64@4.71.1':
+    resolution: {integrity: sha512-wliuy7lnWh/x108qibnsa/5uRLKSFUhglV9AKMl8yHCzTpINbj95QjfJXSzsWhrTQQj8mA82lBRukQazRxv3mA==}
     cpu: [x64]
     os: [darwin]
 
-  '@rollup/rollup-freebsd-arm64@4.62.2':
-    resolution: {integrity: sha512-tT4pvt4qXD+vEoezupCWi+a1F0vvDiksiHc+PxRlYTOH1I6/X4id9jPxTP+Fg+545euaFT1jJVs4CEdHZAU1vw==}
+  '@rollup/rollup-freebsd-arm64@4.71.1':
+    resolution: {integrity: sha512-/xJZcBAzP+H60LJ4OjZDvsGUoPsDvGgLsabetXTxyiE7uyPSFEM58A0wCQVIWCBL3093xqQ3WQ+m0tVl4PvdrA==}
     cpu: [arm64]
     os: [freebsd]
 
-  '@rollup/rollup-freebsd-x64@4.62.2':
-    resolution: {integrity: sha512-6nU5F2wCW+qvCBhTn1pdIU3bzsIoF7EUwsCDRxilWGprQR6yd508YnH9+OKFCwpfS8pjZqDUmnCAr7exax0XCg==}
+  '@rollup/rollup-freebsd-x64@4.71.1':
+    resolution: {integrity: sha512-NteDe2ZJQTNr9zGYnHn/RleLshjjlMp0/aaz9T7PTAl3KnDRx42iSXWqRZrDwJds05y9W3XnaqDii8sox/GAVQ==}
     cpu: [x64]
     os: [freebsd]
 
-  '@rollup/rollup-linux-arm-gnueabihf@4.62.2':
-    resolution: {integrity: sha512-n1GJHPOvpIfhi3TmrCeh6S6URt9BFCt0KQE3qvexyGCTAKpR4Lg+eWvNZEqu7epxwus/8ElT3hacYEucm49SZg==}
+  '@rollup/rollup-linux-arm-gnueabihf@4.71.1':
+    resolution: {integrity: sha512-b3Ac6ceH7MONNLygO0hFACEfm+t4hfquu3Qo9i+Bq34l0Gg1zffBdcut639wx4UhISLnzr+wAN3BmmsWSJcYXw==}
     cpu: [arm]
     os: [linux]
     libc: [glibc]
 
-  '@rollup/rollup-linux-arm-musleabihf@4.62.2':
-    resolution: {integrity: sha512-JqgflS8wEB+UXV/vS1RpRbifGBeN4D5lz8D8oOFbFZw4vedvdOgCFAjfBmIMdW3yL10XpQQ0Ambepw6MXrhOnA==}
+  '@rollup/rollup-linux-arm-musleabihf@4.71.1':
+    resolution: {integrity: sha512-ehe7bdOI3lF+t0A1MBfKmfJeB1MsA/+iu7NIGwijFRxfXHD018sfnpTSczhlejfeD5gor40jmgxveBdoaXxL4w==}
     cpu: [arm]
     os: [linux]
     libc: [musl]
 
-  '@rollup/rollup-linux-arm64-gnu@4.62.2':
-    resolution: {integrity: sha512-wnFJkogWvN4jm/hQRF2UBaeUmk20j5+DmHvoyWii2b8HJDyvz1MF2OU/6ynXt2KR63rbZLWkFpoytpdc/yBuSA==}
+  '@rollup/rollup-linux-arm64-gnu@4.71.1':
+    resolution: {integrity: sha512-6Iwen4xKerrzWHUwwyxIERx8YiPce3KXD0buLNrhyx+ErEFBXS7B/c3sMA5q6C2LBy+Qh3G7SgN7wbWgN5QiOQ==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@rollup/rollup-linux-arm64-musl@4.62.2':
-    resolution: {integrity: sha512-HVu2bp0zhvJ8xHEV9+UUs7S90VadmBSY3LcIMvozbPo4AuMGDWlz3ymHLHZPX4hR67TKTt8Qp5PJ5RBg/i+RMQ==}
+  '@rollup/rollup-linux-arm64-musl@4.71.1':
+    resolution: {integrity: sha512-NA+pAfbiFwYlME7qE/BHKWht7/y3wCxpkwSmiJ5OW2+Ofux2hY0smWbSye42Dby8CggXHIDzghUfcI3cvjtSbg==}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@rollup/rollup-linux-loong64-gnu@4.62.2':
-    resolution: {integrity: sha512-mQqqAV8QaoSgr9I2fKDLY2BAVvmKjWoGiu/cSYQonsLvtqwEn1E4QYfnCOcp5zoEqNhsDYin1s6jx/VJmrxlZg==}
+  '@rollup/rollup-linux-loong64-gnu@4.71.1':
+    resolution: {integrity: sha512-uJxkfNn9TprNzxdvn1E/0oaYzpAkeu9EfIGK6wsAiZj13Xc0neV3/pyBfGkXfF/Ay+le7qBjfhSMVk/V15X9Xw==}
     cpu: [loong64]
     os: [linux]
     libc: [glibc]
 
-  '@rollup/rollup-linux-loong64-musl@4.62.2':
-    resolution: {integrity: sha512-IxKLoxCQ2IWi6bT2akyDUBGsOImDKB+sPp4EsTmwFQ/fMwpCKm8uLSSgP/Kx/QYUgKis6SEZ5/Nlhup0DIA0PQ==}
+  '@rollup/rollup-linux-loong64-musl@4.71.1':
+    resolution: {integrity: sha512-Tzs+MKtKCwKcHLw1Sd3iRJxK3Lb2dqjbkhA2BPvTjph/UvRBhUwqOjo3hzLxT7j2gh87f1G72JGP0kD6x4KH6w==}
     cpu: [loong64]
     os: [linux]
     libc: [musl]
 
-  '@rollup/rollup-linux-ppc64-gnu@4.62.2':
-    resolution: {integrity: sha512-Mk5ha2RQSgyFfmYYLkBpPnUk8D8FriBxesO1u9O75X0mHgXL1UQcH5Itl2lurWL2tj0RxV9b9tJgipac0hRY9A==}
+  '@rollup/rollup-linux-ppc64-gnu@4.71.1':
+    resolution: {integrity: sha512-b8RrQWKF917qd6tiViqEiIJcEEKHKEoHhaErAwgCdyifYRmAZLG/FWyYGyTas0h6Q1lrU1OuSXqQLL1AzY544g==}
     cpu: [ppc64]
     os: [linux]
     libc: [glibc]
 
-  '@rollup/rollup-linux-ppc64-musl@4.62.2':
-    resolution: {integrity: sha512-CjvEnqJL/0/TQ3TXX3OPIJ/kmBellrWd4heXUmHeJlTnmwjKpSJzoehLaL6Xk0ZnMHBu9dZuFADNOrtjF4v+2w==}
+  '@rollup/rollup-linux-ppc64-musl@4.71.1':
+    resolution: {integrity: sha512-VVndaQZhb1ZSOuh/GeHqyRVJJ+ThYkLfY+drKgOuN6cMo1HTBcbLp5o5QiOXcIA87OpcHqqSLJjhOwKXaDSPVw==}
     cpu: [ppc64]
     os: [linux]
     libc: [musl]
 
-  '@rollup/rollup-linux-riscv64-gnu@4.62.2':
-    resolution: {integrity: sha512-1SiZbzwdkaDURsew/tSOrooKiYy7EQGT6m8ufavAi9NEyQb/6VuIxFXAL1fqa4iZe3g4NbNk4P7J32z2tw5Mgg==}
+  '@rollup/rollup-linux-riscv64-gnu@4.71.1':
+    resolution: {integrity: sha512-LehnrnI6x2L3afZPZltECU5TBDLR8SDqJ9HcgC2C9dsdDUZsaQUhcMiihSt0c13NLSmhStgA7ENT/jn1nMG8Kw==}
     cpu: [riscv64]
     os: [linux]
     libc: [glibc]
 
-  '@rollup/rollup-linux-riscv64-musl@4.62.2':
-    resolution: {integrity: sha512-nQts12zJ3NQRoE6uYljOH89v7szzLDvG2JD/vsX+vGXU8w/At1GowTZ5/7qeFQ8m7L55rpR8Okugnuo5bgjy2Q==}
+  '@rollup/rollup-linux-riscv64-musl@4.71.1':
+    resolution: {integrity: sha512-20fj2AMKQkY20lD4aS12UndiHHAoruJLRPzeGWAOjXWC7OAMNpXkC3Q1bX9vc2KaoHY7z9URHY0lahp5PEGBTg==}
     cpu: [riscv64]
     os: [linux]
     libc: [musl]
 
-  '@rollup/rollup-linux-s390x-gnu@4.62.2':
-    resolution: {integrity: sha512-E9/ll019jhPIJgpzfZoIkBGhcz+kKNgVWYRY0zr9srBdPPFVpvOKW8VaJKUbeK+eZXyQF9ltME+Kk6affeaPgg==}
+  '@rollup/rollup-linux-s390x-gnu@4.71.1':
+    resolution: {integrity: sha512-HyuWTKxamkXkIsl3tubGd+lrxr3popiJ3v96hYBCHLPTbwGymjVD4d/TC5I6K61R9nxX74L92heFu0lub0s6uA==}
     cpu: [s390x]
     os: [linux]
     libc: [glibc]
 
-  '@rollup/rollup-linux-x64-gnu@4.62.2':
-    resolution: {integrity: sha512-5BqxR/pshjey51iliyzTD5Xi3EN0aLmQ2lZ3lvefVV9c82BvrLo2/6OT55iifpWBufs6kdwWbuOKS841DrmK9A==}
+  '@rollup/rollup-linux-x64-gnu@4.71.1':
+    resolution: {integrity: sha512-fY3Xg/5OXMbBVGsVkXfHE5qrVeKOFX02+VXhrU0mYXO2583c4cXYaXYpFLuhNFmuXt2xjff074Vwptb3SrojVg==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@rollup/rollup-linux-x64-musl@4.62.2':
-    resolution: {integrity: sha512-uNN83XxQrRAh/w0/pmAfibcwyb6YWt4gP+dpnQKPVJshAloQ785ii8CT8ZCIxkGg9opVsvAlGhFitSm6D1Jjpg==}
+  '@rollup/rollup-linux-x64-musl@4.71.1':
+    resolution: {integrity: sha512-XnU6zgMUGg/Wz17ByU7nvBv2ZZ+ckf4dbjlNHf6VoQGOq/B3/w27KOCE9tAHNdnmV79YnfNpxQc1f8bq34k3Ow==}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@rollup/rollup-openbsd-x64@4.62.2':
-    resolution: {integrity: sha512-srjEIxSH3LRnJN6THczDHWQplqEMFiAJrTab0msUryh9kwNpkICf3Ea6q6MN/2cZwRFUNx5w+h6Hpi4QuHS6Zg==}
+  '@rollup/rollup-openbsd-x64@4.71.1':
+    resolution: {integrity: sha512-zXNu7ZFZpjvGblDH2urAm9Ued6wgY7lULgJ6iQQXljIuT96MkR7aouORtKhq873VWoNwzEMfIA3l2aD9fKSJPQ==}
     cpu: [x64]
     os: [openbsd]
 
-  '@rollup/rollup-openharmony-arm64@4.62.2':
-    resolution: {integrity: sha512-8hOJnxgbyObnCm5AlRA3A931xX19xq80RjVTKgJOvEKWqJruP/Uf12IbAOaDjjEXYRewwHLfmF0YRIdK3OwKWA==}
+  '@rollup/rollup-openharmony-arm64@4.71.1':
+    resolution: {integrity: sha512-qOCv9tnXy1SMLkojF1h4hLTZB02CorS3mKzN+a7/q5g7iqZBdVTXzlDk/6yPzvJdaMmamRGLnc+O5kx9ulmcPQ==}
     cpu: [arm64]
     os: [openharmony]
 
-  '@rollup/rollup-win32-arm64-msvc@4.62.2':
-    resolution: {integrity: sha512-mmF4AY1i0hG/bLWUctUq59gtmgaSIRa3cu/A3JFRp/sCNEme2bgDEiDS22P9FbnJB8NJNF4jPJiSP5RHQpUTDg==}
+  '@rollup/rollup-win32-arm64-msvc@4.71.1':
+    resolution: {integrity: sha512-VDXSfAHbFtFCVAUSxktlj5fjQEjoEfyp4+waR1t/AGV71hJrm/EFT2q2GwExhS7MZ7nFljMPZnld/WBTKBXePQ==}
     cpu: [arm64]
     os: [win32]
 
-  '@rollup/rollup-win32-ia32-msvc@4.62.2':
-    resolution: {integrity: sha512-DZgkknc6jhHrk46V25vbAM0zZkyP0nSDkJB8/dRkLTxv470dOmWDqGoEJl/9A0dFfS7yE3REOwNDxpHwSLSt0Q==}
+  '@rollup/rollup-win32-ia32-msvc@4.71.1':
+    resolution: {integrity: sha512-auU34+gvKT+xKM3Z82q3wpBgQwVsD+XGKt7A66tuLZ126vcmrEDHEKK8ml3OOTGai9bnuqcg8z2jngv9e9nSHw==}
     cpu: [ia32]
     os: [win32]
 
-  '@rollup/rollup-win32-x64-gnu@4.62.2':
-    resolution: {integrity: sha512-T6xr6ucWSFto+VGajA8YH26LdpHRuP4YLHEKAtCWvJDOlnmWcDZVCI2Jmjr+IFHDlt2zRaTAKE4tfjTaWLgJBg==}
+  '@rollup/rollup-win32-x64-gnu@4.71.1':
+    resolution: {integrity: sha512-1/uH2o6WnCEvlNDy58H1bxR6MCFECfBxKPTenBgnVoG5EhC15xjsRYiDri+lnZXdxLMNJ2pSEDH85tML5S9WAA==}
     cpu: [x64]
     os: [win32]
 
-  '@rollup/rollup-win32-x64-msvc@4.62.2':
-    resolution: {integrity: sha512-BfzEnDJOt9T8M989/lA37EcJgat01wLRnoi5dQf3QzOH7jzpqTAzdDbVfRljVr5r+jzKqpbHeyOfAaXxAd0PAA==}
+  '@rollup/rollup-win32-x64-msvc@4.71.1':
+    resolution: {integrity: sha512-YYcodNoko0rmfbnCZIy5m9TXIHNy1c5AxtQBANLZqvUQCVY5EmV4rZNQes15IIk/xJg9ISV0FVie4IzdWTOe8Q==}
     cpu: [x64]
     os: [win32]
 
@@ -2490,6 +2504,9 @@ packages:
 
   '@types/deep-eql@4.0.2':
     resolution: {integrity: sha512-c9h9dVVMigMPc4bwTvC5dxqtqJZwQPePsWjPlpSOnojbor6pGqdk541lfA7AqFQr5pB1BRdq0juY9db81BwyFw==}
+
+  '@types/estree@1.0.11':
+    resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
 
   '@types/estree@1.0.9':
     resolution: {integrity: sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==}
@@ -2890,6 +2907,12 @@ packages:
 
   ai@7.0.107:
     resolution: {integrity: sha512-PVYQ3W9kR8oYiGQxbg4aFIlhQzKskZm8UV+4E0zB2uKOzFr8ju3bXQncOOZtLsOgJY8vdpgyu3cXtomsfcdQYg==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      zod: ^3.25.76 || ^4.1.8
+
+  ai@7.1.7:
+    resolution: {integrity: sha512-AuPe3UiQjhfeKQitAx4CMWchQoDftfdj6maXD6GQYLS66JYgJMDhPJ5JCak0JFL+6Yid2jdbn+0Xv2X7Rc7dtQ==}
     engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
@@ -4290,6 +4313,10 @@ packages:
     resolution: {integrity: sha512-TfySrs/5nm8fQJDcBDuUng3VOUKsd7S+zqvbOTiGXHfxX4wK31ard+hoNuvkicM/2YFzlpDgABOevKSsB4G/FA==}
     engines: {node: '>= 6'}
 
+  pkce-challenge@5.0.2:
+    resolution: {integrity: sha512-vCc54+qyIfKC5e2UN28AZKElwqjLINgiIV3RKI8pDu93TjaAJoB3QrgMzEBouy8yOKsXVXdAinO1QArJf9x5WA==}
+    engines: {node: '>=16.20.0'}
+
   pkg-types@2.3.3:
     resolution: {integrity: sha512-j/lCFdcppV0JxWpCEITdbDltBxPP6cHT+yNJ6Go2OgoSA9518X847X9z0p6LtA4Nc16+eQzCZjRrWanTGvHJ5w==}
 
@@ -4356,6 +4383,10 @@ packages:
 
   postcss@8.5.34:
     resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
+    engines: {node: ^10 || ^12 || >=14}
+
+  postcss@8.5.35:
+    resolution: {integrity: sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA==}
     engines: {node: ^10 || ^12 || >=14}
 
   postgres-array@2.0.0:
@@ -4628,8 +4659,8 @@ packages:
   robust-predicates@3.0.3:
     resolution: {integrity: sha512-NS3levdsRIUOmiJ8FZWCP7LG3QpJyrs/TE0Zpf1yvZu8cAJJ6QMW92H1c7kWpdIHo8RvmLxN/o2JXTKHp74lUA==}
 
-  rollup@4.62.2:
-    resolution: {integrity: sha512-RFnrW4lhXA3s3eqHDZvN654g8OTjzRfqpIRJYczCGB6HzphckVAi/Qh4tbPUbRuDi7s1Llv8g/NspLkttY3gTA==}
+  rollup@4.71.1:
+    resolution: {integrity: sha512-5Wu/klxqKQmw8Nm0fihfD8bLQjvHMxaqp1sfJlfWg1mMkKpHcvxeBte2r3Jl1H9Dedm+BheVRtF6Arfsy0+0AQ==}
     engines: {node: '>=18.0.0', npm: '>=8.0.0'}
     hasBin: true
 
@@ -4660,9 +4691,6 @@ packages:
 
   scheduler@0.27.0:
     resolution: {integrity: sha512-eNv+WrVbKu1f3vbYJT/xtiF5syA5HPIMtf9IgY/nKg0sWqzAUEvqY/xm7OcZc/qafLx/iO9FgOmeSAp4v5ti/Q==}
-
-  secure-json-parse@2.7.0:
-    resolution: {integrity: sha512-6aU+Rwsezw7VR8/nyvKTx8QpWH9FrcYiXXlqC4z5d5XQBDRqtbfsRjnwGyqbi3gddNtWHuEk9OANUotL26qKUw==}
 
   semver@6.3.1:
     resolution: {integrity: sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==}
@@ -5142,11 +5170,6 @@ packages:
   zeptomatch@2.1.0:
     resolution: {integrity: sha512-KiGErG2J0G82LSpniV0CtIzjlJ10E04j02VOudJsPyPwNZgGnRKQy7I1R7GMyg/QswnE4l7ohSGrQbQbjXPPDA==}
 
-  zod-to-json-schema@3.25.2:
-    resolution: {integrity: sha512-O/PgfnpT1xKSDeQYSCfRI5Gy3hPf91mKVDuYLUHZJMiDFptvP41MSnWofm8dnCm0256ZNfZIM7DSzuSMAFnjHA==}
-    peerDependencies:
-      zod: ^3.25.28 || ^4
-
   zod-validation-error@4.0.2:
     resolution: {integrity: sha512-Q6/nZLe6jxuU80qb/4uJ4t5v2VEZ44lzQjPDhYJNztRQ4wyWc6VF3D3Kb/fAuPetZQnhS3hnajCf9CsWesghLQ==}
     engines: {node: '>=18.0.0'}
@@ -5164,6 +5187,13 @@ snapshots:
       '@ai-sdk/provider-utils': 5.0.67(zod@4.6.7)
       zod: 4.6.7
 
+  '@ai-sdk/gateway@4.0.169(zod@4.6.7)':
+    dependencies:
+      '@ai-sdk/provider': 4.0.41
+      '@ai-sdk/provider-utils': 5.0.93(zod@4.6.7)
+      '@vercel/oidc': 3.2.0
+      zod: 4.6.7
+
   '@ai-sdk/gateway@4.0.87(zod@4.6.7)':
     dependencies:
       '@ai-sdk/provider': 4.0.17
@@ -5177,17 +5207,18 @@ snapshots:
       '@ai-sdk/provider-utils': 5.0.47(zod@4.6.7)
       zod: 4.6.7
 
-  '@ai-sdk/openai@4.0.140(zod@4.6.7)':
+  '@ai-sdk/mcp@2.0.116(zod@4.6.7)':
     dependencies:
-      '@ai-sdk/provider': 4.0.43
-      '@ai-sdk/provider-utils': 5.0.96(zod@4.6.7)
+      '@ai-sdk/provider': 4.0.41
+      '@ai-sdk/provider-utils': 5.0.93(zod@4.6.7)
+      cross-spawn: 7.1.2
+      pkce-challenge: 5.0.2
       zod: 4.6.7
 
-  '@ai-sdk/provider-utils@2.2.8(zod@4.6.7)':
+  '@ai-sdk/openai@4.0.136(zod@4.6.7)':
     dependencies:
-      '@ai-sdk/provider': 1.1.3
-      nanoid: 3.3.20
-      secure-json-parse: 2.7.0
+      '@ai-sdk/provider': 4.0.41
+      '@ai-sdk/provider-utils': 5.0.93(zod@4.6.7)
       zod: 4.6.7
 
   '@ai-sdk/provider-utils@5.0.45(zod@4.6.7)':
@@ -5217,17 +5248,13 @@ snapshots:
       undici: 7.30.3
       zod: 4.6.7
 
-  '@ai-sdk/provider-utils@5.0.96(zod@4.6.7)':
+  '@ai-sdk/provider-utils@5.0.93(zod@4.6.7)':
     dependencies:
-      '@ai-sdk/provider': 4.0.43
+      '@ai-sdk/provider': 4.0.41
       '@standard-schema/spec': 1.1.0
       '@workflow/serde': 4.1.0
       eventsource-parser: 3.1.1
       zod: 4.6.7
-
-  '@ai-sdk/provider@1.1.3':
-    dependencies:
-      json-schema: 0.4.0
 
   '@ai-sdk/provider@4.0.17':
     dependencies:
@@ -5241,26 +5268,21 @@ snapshots:
     dependencies:
       json-schema: 0.4.0
 
-  '@ai-sdk/provider@4.0.43':
+  '@ai-sdk/provider@4.0.41':
     dependencies:
       json-schema: 0.4.0
 
-  '@ai-sdk/react@1.2.12(react@19.3.1)(zod@4.6.7)':
+  '@ai-sdk/react@4.0.203(react@19.3.1)(zod@4.6.7)':
     dependencies:
-      '@ai-sdk/provider-utils': 2.2.8(zod@4.6.7)
-      '@ai-sdk/ui-utils': 1.2.11(zod@4.6.7)
+      '@ai-sdk/mcp': 2.0.116(zod@4.6.7)
+      '@ai-sdk/provider': 4.0.41
+      '@ai-sdk/provider-utils': 5.0.93(zod@4.6.7)
+      ai: 7.1.7(zod@4.6.7)
       react: 19.3.1
       swr: 2.5.1(react@19.3.1)
       throttleit: 2.1.0
-    optionalDependencies:
-      zod: 4.6.7
-
-  '@ai-sdk/ui-utils@1.2.11(zod@4.6.7)':
-    dependencies:
-      '@ai-sdk/provider': 1.1.3
-      '@ai-sdk/provider-utils': 2.2.8(zod@4.6.7)
-      zod: 4.6.7
-      zod-to-json-schema: 3.25.2(zod@4.6.7)
+    transitivePeerDependencies:
+      - zod
 
   '@alloc/quick-lru@5.2.0': {}
 
@@ -5328,7 +5350,11 @@ snapshots:
 
   '@babel/helper-string-parser@7.29.17': {}
 
+  '@babel/helper-string-parser@7.29.20': {}
+
   '@babel/helper-validator-identifier@7.29.17': {}
+
+  '@babel/helper-validator-identifier@7.29.20': {}
 
   '@babel/helper-validator-option@7.29.7': {}
 
@@ -5340,6 +5366,10 @@ snapshots:
   '@babel/parser@7.29.17':
     dependencies:
       '@babel/types': 7.29.17
+
+  '@babel/parser@7.29.20':
+    dependencies:
+      '@babel/types': 7.29.20
 
   '@babel/parser@7.29.9':
     dependencies:
@@ -5367,6 +5397,11 @@ snapshots:
     dependencies:
       '@babel/helper-string-parser': 7.29.17
       '@babel/helper-validator-identifier': 7.29.17
+
+  '@babel/types@7.29.20':
+    dependencies:
+      '@babel/helper-string-parser': 7.29.20
+      '@babel/helper-validator-identifier': 7.29.20
 
   '@babel/types@7.29.8':
     dependencies:
@@ -6094,12 +6129,12 @@ snapshots:
       '@types/react': 19.3.3
       '@types/react-dom': 19.2.3(@types/react@19.3.3)
 
-  '@radix-ui/react-collection@1.2.4(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)':
+  '@radix-ui/react-collection@1.2.3(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@radix-ui/react-compose-refs': 1.1.7(@types/react@19.3.3)(react@19.3.1)
       '@radix-ui/react-context': 1.3.2(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/react-primitive': 2.2.4(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
-      '@radix-ui/react-slot': 1.5.4(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-primitive': 2.2.3(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-slot': 1.5.3(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-use-layout-effect': 1.1.6(@types/react@19.3.3)(react@19.3.1)
       react: 19.3.1
       react-dom: 19.2.7(react@19.3.1)
@@ -6302,7 +6337,7 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.3
 
-  '@radix-ui/react-id@1.1.7(@types/react@19.3.3)(react@19.3.1)':
+  '@radix-ui/react-id@1.1.6(@types/react@19.3.3)(react@19.3.1)':
     dependencies:
       '@radix-ui/react-use-layout-effect': 1.1.6(@types/react@19.3.3)(react@19.3.1)
       react: 19.3.1
@@ -6415,7 +6450,7 @@ snapshots:
       '@types/react': 19.3.3
       '@types/react-dom': 19.2.3(@types/react@19.3.3)
 
-  '@radix-ui/react-presence@1.1.15(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)':
+  '@radix-ui/react-presence@1.1.13(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@radix-ui/react-use-layout-effect': 1.1.6(@types/react@19.3.3)(react@19.3.1)
       react: 19.3.1
@@ -6469,9 +6504,9 @@ snapshots:
       '@types/react': 19.3.3
       '@types/react-dom': 19.2.3(@types/react@19.3.3)
 
-  '@radix-ui/react-primitive@2.2.4(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)':
+  '@radix-ui/react-primitive@2.2.3(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@radix-ui/react-slot': 1.5.4(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-slot': 1.5.3(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.2.7(react@19.3.1)
     optionalDependencies:
@@ -6497,19 +6532,19 @@ snapshots:
       '@types/react': 19.3.3
       '@types/react-dom': 19.2.3(@types/react@19.3.3)
 
-  '@radix-ui/react-roving-focus@1.2.6(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)':
+  '@radix-ui/react-roving-focus@1.2.4(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@radix-ui/react-collection': 1.2.4(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-collection': 1.2.3(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-compose-refs': 1.1.7(@types/react@19.3.3)(react@19.3.1)
       '@radix-ui/react-context': 1.3.2(@types/react@19.3.3)(react@19.3.1)
       '@radix-ui/react-direction': 1.2.2(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/react-id': 1.1.7(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/react-primitive': 2.2.4(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-id': 1.1.6(@types/react@19.3.3)(react@19.3.1)
+      '@radix-ui/react-primitive': 2.2.3(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-use-callback-ref': 1.1.7(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/react-use-controllable-state': 1.3.4(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-use-controllable-state': 1.3.3(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-use-is-hydrated': 0.1.5(@types/react@19.3.3)(react@19.3.1)
       '@radix-ui/react-use-layout-effect': 1.1.6(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/utils': 0.0.6(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
+      '@radix-ui/utils': 0.0.5(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.2.7(react@19.3.1)
     optionalDependencies:
@@ -6582,10 +6617,10 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.3
 
-  '@radix-ui/react-slot@1.5.4(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)':
+  '@radix-ui/react-slot@1.5.3(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@radix-ui/react-compose-refs': 1.1.7(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/utils': 0.0.6(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
+      '@radix-ui/utils': 0.0.5(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
       react: 19.3.1
     optionalDependencies:
       '@types/react': 19.3.3
@@ -6607,16 +6642,16 @@ snapshots:
       '@types/react': 19.3.3
       '@types/react-dom': 19.2.3(@types/react@19.3.3)
 
-  '@radix-ui/react-tabs@1.2.6(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)':
+  '@radix-ui/react-tabs@1.2.4(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@radix-ui/react-context': 1.3.2(@types/react@19.3.3)(react@19.3.1)
       '@radix-ui/react-direction': 1.2.2(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/react-id': 1.1.7(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/react-presence': 1.1.15(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
-      '@radix-ui/react-primitive': 2.2.4(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
-      '@radix-ui/react-roving-focus': 1.2.6(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
-      '@radix-ui/react-use-controllable-state': 1.3.4(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
-      '@radix-ui/utils': 0.0.6(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-id': 1.1.6(@types/react@19.3.3)(react@19.3.1)
+      '@radix-ui/react-presence': 1.1.13(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-primitive': 2.2.3(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-roving-focus': 1.2.4(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
+      '@radix-ui/react-use-controllable-state': 1.3.3(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
+      '@radix-ui/utils': 0.0.5(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.2.7(react@19.3.1)
     optionalDependencies:
@@ -6730,11 +6765,11 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.3
 
-  '@radix-ui/react-use-controllable-state@1.3.4(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)':
+  '@radix-ui/react-use-controllable-state@1.3.3(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@radix-ui/react-use-effect-event': 0.0.7(@types/react@19.3.3)(react@19.3.1)
       '@radix-ui/react-use-layout-effect': 1.1.6(@types/react@19.3.3)(react@19.3.1)
-      '@radix-ui/utils': 0.0.6(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
+      '@radix-ui/utils': 0.0.5(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)
       react: 19.3.1
     optionalDependencies:
       '@types/react': 19.3.3
@@ -6845,7 +6880,7 @@ snapshots:
 
   '@radix-ui/rect@1.1.3': {}
 
-  '@radix-ui/utils@0.0.6(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)':
+  '@radix-ui/utils@0.0.5(@types/react-dom@19.2.3(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.2.7(react@19.3.1))(react@19.3.1)':
     optionalDependencies:
       '@types/react': 19.3.3
       '@types/react-dom': 19.2.3(@types/react@19.3.3)
@@ -6864,79 +6899,82 @@ snapshots:
       react: 19.3.1
       react-redux: 9.3.0(@types/react@19.3.3)(react@19.3.1)(redux@5.0.1)
 
-  '@rollup/rollup-android-arm-eabi@4.62.2':
+  '@rollup/rollup-android-arm-eabi@4.71.1':
     optional: true
 
-  '@rollup/rollup-android-arm64@4.62.2':
+  '@rollup/rollup-android-arm64@4.71.1':
     optional: true
 
-  '@rollup/rollup-darwin-arm64@4.62.2':
+  '@rollup/rollup-android-x64@4.71.1':
     optional: true
 
-  '@rollup/rollup-darwin-x64@4.62.2':
+  '@rollup/rollup-darwin-arm64@4.71.1':
     optional: true
 
-  '@rollup/rollup-freebsd-arm64@4.62.2':
+  '@rollup/rollup-darwin-x64@4.71.1':
     optional: true
 
-  '@rollup/rollup-freebsd-x64@4.62.2':
+  '@rollup/rollup-freebsd-arm64@4.71.1':
     optional: true
 
-  '@rollup/rollup-linux-arm-gnueabihf@4.62.2':
+  '@rollup/rollup-freebsd-x64@4.71.1':
     optional: true
 
-  '@rollup/rollup-linux-arm-musleabihf@4.62.2':
+  '@rollup/rollup-linux-arm-gnueabihf@4.71.1':
     optional: true
 
-  '@rollup/rollup-linux-arm64-gnu@4.62.2':
+  '@rollup/rollup-linux-arm-musleabihf@4.71.1':
     optional: true
 
-  '@rollup/rollup-linux-arm64-musl@4.62.2':
+  '@rollup/rollup-linux-arm64-gnu@4.71.1':
     optional: true
 
-  '@rollup/rollup-linux-loong64-gnu@4.62.2':
+  '@rollup/rollup-linux-arm64-musl@4.71.1':
     optional: true
 
-  '@rollup/rollup-linux-loong64-musl@4.62.2':
+  '@rollup/rollup-linux-loong64-gnu@4.71.1':
     optional: true
 
-  '@rollup/rollup-linux-ppc64-gnu@4.62.2':
+  '@rollup/rollup-linux-loong64-musl@4.71.1':
     optional: true
 
-  '@rollup/rollup-linux-ppc64-musl@4.62.2':
+  '@rollup/rollup-linux-ppc64-gnu@4.71.1':
     optional: true
 
-  '@rollup/rollup-linux-riscv64-gnu@4.62.2':
+  '@rollup/rollup-linux-ppc64-musl@4.71.1':
     optional: true
 
-  '@rollup/rollup-linux-riscv64-musl@4.62.2':
+  '@rollup/rollup-linux-riscv64-gnu@4.71.1':
     optional: true
 
-  '@rollup/rollup-linux-s390x-gnu@4.62.2':
+  '@rollup/rollup-linux-riscv64-musl@4.71.1':
     optional: true
 
-  '@rollup/rollup-linux-x64-gnu@4.62.2':
+  '@rollup/rollup-linux-s390x-gnu@4.71.1':
     optional: true
 
-  '@rollup/rollup-linux-x64-musl@4.62.2':
+  '@rollup/rollup-linux-x64-gnu@4.71.1':
     optional: true
 
-  '@rollup/rollup-openbsd-x64@4.62.2':
+  '@rollup/rollup-linux-x64-musl@4.71.1':
     optional: true
 
-  '@rollup/rollup-openharmony-arm64@4.62.2':
+  '@rollup/rollup-openbsd-x64@4.71.1':
     optional: true
 
-  '@rollup/rollup-win32-arm64-msvc@4.62.2':
+  '@rollup/rollup-openharmony-arm64@4.71.1':
     optional: true
 
-  '@rollup/rollup-win32-ia32-msvc@4.62.2':
+  '@rollup/rollup-win32-arm64-msvc@4.71.1':
     optional: true
 
-  '@rollup/rollup-win32-x64-gnu@4.62.2':
+  '@rollup/rollup-win32-ia32-msvc@4.71.1':
     optional: true
 
-  '@rollup/rollup-win32-x64-msvc@4.62.2':
+  '@rollup/rollup-win32-x64-gnu@4.71.1':
+    optional: true
+
+  '@rollup/rollup-win32-x64-msvc@4.71.1':
     optional: true
 
   '@rtsao/scc@1.1.0': {}
@@ -7058,6 +7096,8 @@ snapshots:
   '@types/d3-timer@3.0.2': {}
 
   '@types/deep-eql@4.0.2': {}
+
+  '@types/estree@1.0.11': {}
 
   '@types/estree@1.0.9': {}
 
@@ -7530,6 +7570,13 @@ snapshots:
       '@ai-sdk/gateway': 4.0.87(zod@4.6.7)
       '@ai-sdk/provider': 4.0.17
       '@ai-sdk/provider-utils': 5.0.45(zod@4.6.7)
+      zod: 4.6.7
+
+  ai@7.1.7(zod@4.6.7):
+    dependencies:
+      '@ai-sdk/gateway': 4.0.169(zod@4.6.7)
+      '@ai-sdk/provider': 4.0.41
+      '@ai-sdk/provider-utils': 5.0.93(zod@4.6.7)
       zod: 4.6.7
 
   ajv@6.15.0:
@@ -8850,8 +8897,8 @@ snapshots:
 
   magicast@0.5.5:
     dependencies:
-      '@babel/parser': 7.29.17
-      '@babel/types': 7.29.17
+      '@babel/parser': 7.29.20
+      '@babel/types': 7.29.20
       source-map-js: 1.3.0
 
   make-dir@4.0.0:
@@ -9101,6 +9148,8 @@ snapshots:
 
   pirates@4.0.7: {}
 
+  pkce-challenge@5.0.2: {}
+
   pkg-types@2.3.3:
     dependencies:
       confbox: 0.3.1
@@ -9155,6 +9204,12 @@ snapshots:
       source-map-js: 1.3.0
 
   postcss@8.5.34:
+    dependencies:
+      nanoid: 3.3.20
+      picocolors: 1.1.1
+      source-map-js: 1.3.0
+
+  postcss@8.5.35:
     dependencies:
       nanoid: 3.3.20
       picocolors: 1.1.1
@@ -9378,35 +9433,36 @@ snapshots:
 
   robust-predicates@3.0.3: {}
 
-  rollup@4.62.2:
+  rollup@4.71.1:
     dependencies:
-      '@types/estree': 1.0.9
+      '@types/estree': 1.0.11
     optionalDependencies:
-      '@rollup/rollup-android-arm-eabi': 4.62.2
-      '@rollup/rollup-android-arm64': 4.62.2
-      '@rollup/rollup-darwin-arm64': 4.62.2
-      '@rollup/rollup-darwin-x64': 4.62.2
-      '@rollup/rollup-freebsd-arm64': 4.62.2
-      '@rollup/rollup-freebsd-x64': 4.62.2
-      '@rollup/rollup-linux-arm-gnueabihf': 4.62.2
-      '@rollup/rollup-linux-arm-musleabihf': 4.62.2
-      '@rollup/rollup-linux-arm64-gnu': 4.62.2
-      '@rollup/rollup-linux-arm64-musl': 4.62.2
-      '@rollup/rollup-linux-loong64-gnu': 4.62.2
-      '@rollup/rollup-linux-loong64-musl': 4.62.2
-      '@rollup/rollup-linux-ppc64-gnu': 4.62.2
-      '@rollup/rollup-linux-ppc64-musl': 4.62.2
-      '@rollup/rollup-linux-riscv64-gnu': 4.62.2
-      '@rollup/rollup-linux-riscv64-musl': 4.62.2
-      '@rollup/rollup-linux-s390x-gnu': 4.62.2
-      '@rollup/rollup-linux-x64-gnu': 4.62.2
-      '@rollup/rollup-linux-x64-musl': 4.62.2
-      '@rollup/rollup-openbsd-x64': 4.62.2
-      '@rollup/rollup-openharmony-arm64': 4.62.2
-      '@rollup/rollup-win32-arm64-msvc': 4.62.2
-      '@rollup/rollup-win32-ia32-msvc': 4.62.2
-      '@rollup/rollup-win32-x64-gnu': 4.62.2
-      '@rollup/rollup-win32-x64-msvc': 4.62.2
+      '@rollup/rollup-android-arm-eabi': 4.71.1
+      '@rollup/rollup-android-arm64': 4.71.1
+      '@rollup/rollup-android-x64': 4.71.1
+      '@rollup/rollup-darwin-arm64': 4.71.1
+      '@rollup/rollup-darwin-x64': 4.71.1
+      '@rollup/rollup-freebsd-arm64': 4.71.1
+      '@rollup/rollup-freebsd-x64': 4.71.1
+      '@rollup/rollup-linux-arm-gnueabihf': 4.71.1
+      '@rollup/rollup-linux-arm-musleabihf': 4.71.1
+      '@rollup/rollup-linux-arm64-gnu': 4.71.1
+      '@rollup/rollup-linux-arm64-musl': 4.71.1
+      '@rollup/rollup-linux-loong64-gnu': 4.71.1
+      '@rollup/rollup-linux-loong64-musl': 4.71.1
+      '@rollup/rollup-linux-ppc64-gnu': 4.71.1
+      '@rollup/rollup-linux-ppc64-musl': 4.71.1
+      '@rollup/rollup-linux-riscv64-gnu': 4.71.1
+      '@rollup/rollup-linux-riscv64-musl': 4.71.1
+      '@rollup/rollup-linux-s390x-gnu': 4.71.1
+      '@rollup/rollup-linux-x64-gnu': 4.71.1
+      '@rollup/rollup-linux-x64-musl': 4.71.1
+      '@rollup/rollup-openbsd-x64': 4.71.1
+      '@rollup/rollup-openharmony-arm64': 4.71.1
+      '@rollup/rollup-win32-arm64-msvc': 4.71.1
+      '@rollup/rollup-win32-ia32-msvc': 4.71.1
+      '@rollup/rollup-win32-x64-gnu': 4.71.1
+      '@rollup/rollup-win32-x64-msvc': 4.71.1
       fsevents: 2.3.3
 
   run-parallel@1.2.0:
@@ -9441,8 +9497,6 @@ snapshots:
   safer-buffer@2.1.2: {}
 
   scheduler@0.27.0: {}
-
-  secure-json-parse@2.7.0: {}
 
   semver@6.3.1: {}
 
@@ -9894,8 +9948,8 @@ snapshots:
       esbuild: 0.28.2
       fdir: 6.5.0(picomatch@4.0.7)
       picomatch: 4.0.7
-      postcss: 8.5.34
-      rollup: 4.62.2
+      postcss: 8.5.35
+      rollup: 4.71.1
       tinyglobby: 0.2.17
     optionalDependencies:
       '@types/node': 26.6.2
@@ -9998,10 +10052,6 @@ snapshots:
     dependencies:
       grammex: 3.1.13
       graphmatch: 1.1.1
-
-  zod-to-json-schema@3.25.2(zod@4.6.7):
-    dependencies:
-      zod: 4.6.7
 
   zod-validation-error@4.0.2(zod@4.6.7):
     dependencies:
