@@ -6,7 +6,7 @@ cycles rather than the easiest one.
 
 **Status (2026-10-14):** items 1–8 (first numbering) are done, and so are items 6 and 7
 (re-numbered: `metering.ts` coverage, done 2026-10-02; `dispatcher.ts` coverage, done
-2026-10-14). Open, in priority order (2026-12-18): item 21, item 22, then items 19 and 12 (both need owner judgment); item 16 done 2026-12-07, item 17 done 2026-12-11, item 18 done 2026-12-14, item 20 done 2026-12-18. Items 9, 10, 11, 13, 14 and 15 are done. Item 7 (rate limiting, first numbering) was
+2026-10-14). Open, in priority order (2026-12-21): item 22, then items 19 and 12 (both need owner judgment); item 21 done 2026-12-21, item 16 done 2026-12-07, item 17 done 2026-12-11, item 18 done 2026-12-14, item 20 done 2026-12-18. Items 9, 10, 11, 13, 14 and 15 are done. Item 7 (rate limiting, first numbering) was
 done 2026-09-04 but **only for `/api/chat`**; the other three unprotected routes it names are
 still open — see the item for the carried-forward scope note.
 
@@ -469,7 +469,7 @@ or MEMBER is refused and nothing is deleted; ADMIN and OWNER still succeed.
   `src/app/dashboard/settings/members/actions.test.ts` (8 tests, real RBAC policy; 4 fail on
   the old code).
 
-## 21. `/api/auth/callback` and the login page trust `?redirect=` (open redirect, `javascript:` on login)   `source: code`
+## 21. ~~`/api/auth/callback` and the login page trust `?redirect=` (open redirect, `javascript:` on login)~~ ✅   `source: code`
 
 Item 15 fixed `/api/org/switch` with `safeRedirectPath()`, but two other places take the same
 parameter raw. `src/app/api/auth/callback/route.ts` does
@@ -481,6 +481,14 @@ the user signs in. **Fix:** pass both through `safeRedirectPath()` (`src/lib/htt
 with the request URL / `window.location.origin` as base. **Check:** a callback route test like
 `src/app/api/org/switch/route.test.ts` (absolute, `//`, `/\` and `javascript:` targets end on
 the app's own origin at `/dashboard`; `/dashboard/agents?tab=new` is kept).
+
+- [x] Fixed (done 2026-12-21): `/api/auth/callback` now resolves `redirect` with
+  `safeRedirectPath(…, req.url)`; the login page keeps the raw parameter only as
+  `rawRedirect` and passes it through `safeRedirectPath(…, window.location.origin)` both
+  before the post-sign-in `window.location.href` and before building the OAuth `redirectTo`.
+  Covered by `src/app/api/auth/callback/route.test.ts` (9 tests; 6 fail on the old code).
+  The login page is a client component with no unit-test harness (vitest runs `*.test.ts`
+  in node), so its half relies on the helper's own tests in `safe-redirect.test.ts`.
 
 ## 22. GDPR erasure writes its audit row outside the transaction   `source: code`
 

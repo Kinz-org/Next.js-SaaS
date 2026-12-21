@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabaseBrowser } from "@/lib/supabase/client";
+import { safeRedirectPath } from "@/lib/http/safe-redirect";
 import { toast } from "sonner";
 
 import { AuthShell } from "@/components/auth-shell";
@@ -15,7 +16,10 @@ import { Github } from "@/components/icons/github";
 
 function LoginForm() {
   const searchParams = useSearchParams();
-  const redirect = searchParams.get("redirect") ?? "/dashboard";
+  // Raw, user-controlled. Always pass it through safeRedirectPath() before
+  // navigating: `/login?redirect=javascript:...` would otherwise run script on
+  // this origin, and an absolute URL would send the user off-site.
+  const rawRedirect = searchParams.get("redirect");
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -36,7 +40,7 @@ function LoginForm() {
       // Hard navigation - forces full page load so the auth cookie is sent
       // to the server on the first request. Client-side router.push() can
       // race with cookie propagation and cause /dashboard to bounce back.
-      window.location.href = redirect;
+      window.location.href = safeRedirectPath(rawRedirect, window.location.origin);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Sign in failed");
     } finally {
@@ -47,6 +51,7 @@ function LoginForm() {
   async function handleOAuth(provider: "github" | "google") {
     setOauthLoading(provider);
     try {
+      const redirect = safeRedirectPath(rawRedirect, window.location.origin);
       const supabase = supabaseBrowser();
       const { error } = await supabase.auth.signInWithOAuth({
         provider,
