@@ -38,7 +38,7 @@
     "@ai-sdk/google": "^4.0.80",
     "@ai-sdk/openai": "^4.0.129",
     "@ai-sdk/react": "^1.0.0",
-    "@hookform/resolvers": "^5.9.1",
+    "@hookform/resolvers": "^7.0.22",
     "@lemonsqueezy/lemonsqueezy.js": "^4.0.0",
     "@paralleldrive/cuid2": "^3.3.0",
     "@prisma/adapter-pg": "^7.10.0",
