@@ -17,3 +17,5 @@ allowBuilds:
 # (CI "Security Scans" job). Remove an entry once every parent ships the patched range itself.
 overrides:
   "effect@<3.22.1": "^3.22.1"
+  "mysql2@<3.24.7": "^3.24.7"
+  "es-toolkit@<1.53.1": "^1.53.1"
