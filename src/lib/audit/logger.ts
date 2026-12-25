@@ -26,10 +26,21 @@ type AuditInput = {
 };
 
 /**
+ * Anything that can write an AuditLog row: the global `prisma` client or the
+ * `tx` client handed to a `prisma.$transaction(async (tx) => ...)` callback.
+ */
+export type AuditClient = Pick<Prisma.TransactionClient, "auditLog">;
+
+/**
  * Write an audit log entry. Never throws - failures are logged but do not
  * block the caller's operation.
+ *
+ * Pass `client` (the transaction's `tx`) when the entry describes writes made
+ * inside a transaction, so the row commits or rolls back with them. Without
+ * it, the row is written on its own connection and survives a rollback,
+ * leaving the log claiming something that never happened.
  */
-export async function audit(input: AuditInput): Promise<void> {
+export async function audit(input: AuditInput, client: AuditClient = prisma): Promise<void> {
   try {
     let ipAddress: string | undefined = input.ipAddress;
     let userAgent: string | undefined = input.userAgent;
@@ -40,7 +51,7 @@ export async function audit(input: AuditInput): Promise<void> {
       userAgent ??= headerList.get("user-agent") ?? undefined;
     }
 
-    await prisma.auditLog.create({
+    await client.auditLog.create({
       data: {
         organizationId: input.organizationId ?? null,
         userId: input.userId ?? null,
