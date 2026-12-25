@@ -125,6 +125,41 @@ describe("gdpr/deletion - transaction wrapper (item 2)", () => {
     expect(auditCall.metadata.reason).toBe("gdpr_right_to_erasure");
   })
 
+  it("writes the audit row through the transaction client, not the global one (item 22)", async () => {
+    await deleteUserData("user-1", "org-1");
+
+    expect(auditMock).toHaveBeenCalledTimes(1);
+    // The second argument is the client the row is written with; it must be
+    // the tx handed to the $transaction callback so it rolls back with it.
+    expect(auditMock.mock.calls[0]![1]).toBe(txClient);
+  })
+
+  it("leaves no audit row behind when a later step fails (item 22)", async () => {
+    // Simulate Postgres: writes through tx are only kept if the callback
+    // resolves; anything written on another client is kept regardless.
+    const committed: string[] = []
+    auditMock.mockImplementationOnce(async (_input: unknown, client?: unknown) => {
+      committed.push(client === txClient ? "tx" : "global")
+    })
+    updateMock.mockRejectedValueOnce(new Error("user.update failed"))
+    $transactionMock.mockImplementationOnce(async (cb: (tx: typeof txClient) => Promise<void>) => {
+      try {
+        await cb(txClient)
+      } catch (err) {
+        // rollback: drop everything written through tx
+        for (let i = committed.length - 1; i >= 0; i--) {
+          if (committed[i] === "tx") committed.splice(i, 1)
+        }
+        throw err
+      }
+    })
+
+    await expect(deleteUserData("user-1", "org-1")).rejects.toThrow("user.update failed");
+
+    expect(committed).toEqual([]);
+    expect(deleteUserMock).not.toHaveBeenCalled();
+  })
+
   it("deletes the Supabase Auth user AFTER the transaction", async () => {
     await deleteUserData("user-1", "org-1");
 

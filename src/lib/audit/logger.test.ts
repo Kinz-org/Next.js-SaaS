@@ -129,3 +129,38 @@ describe("audit/logger - queryAuditLog()", () => {
     ).resolves.toBeDefined();
   })
 })
+
+describe("audit/logger - audit() with an explicit client (item 22)", () => {
+  beforeEach(() => {
+    createMock.mockClear();
+    createMock.mockResolvedValue(undefined);
+  });
+
+  it("writes through the given client and not the global prisma", async () => {
+    const txCreate = vi.fn().mockResolvedValue(undefined);
+    const tx = { auditLog: { create: txCreate } };
+
+    await audit(
+      { userId: "user-1", action: "DELETE", resourceType: "user", resourceId: "user-1" },
+      tx as unknown as Parameters<typeof audit>[1],
+    );
+
+    expect(txCreate).toHaveBeenCalledTimes(1);
+    expect(txCreate.mock.calls[0]![0].data.resourceId).toBe("user-1");
+    expect(createMock).not.toHaveBeenCalled();
+  });
+
+  it("still never throws when the given client fails", async () => {
+    const tx = { auditLog: { create: vi.fn().mockRejectedValue(new Error("tx aborted")) } };
+    const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    await expect(
+      audit(
+        { action: "DELETE", resourceType: "user" },
+        tx as unknown as Parameters<typeof audit>[1],
+      ),
+    ).resolves.toBeUndefined();
+
+    errSpy.mockRestore();
+  });
+});

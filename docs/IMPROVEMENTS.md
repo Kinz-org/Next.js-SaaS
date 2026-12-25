@@ -490,7 +490,7 @@ the app's own origin at `/dashboard`; `/dashboard/agents?tab=new` is kept).
   The login page is a client component with no unit-test harness (vitest runs `*.test.ts`
   in node), so its half relies on the helper's own tests in `safe-redirect.test.ts`.
 
-## 22. GDPR erasure writes its audit row outside the transaction   `source: code`
+## 22. ~~GDPR erasure writes its audit row outside the transaction~~ ✅   `source: code`
 
 `src/lib/gdpr/deletion.ts`, step 6 calls `audit()` inside `prisma.$transaction(async (tx) => …)`,
 but `audit()` (`src/lib/audit/logger.ts`) writes with the global `prisma` client, not `tx`.
@@ -501,3 +501,11 @@ fails, the transaction rolls back but the audit log still says the user was eras
 `deleteUserData()`, keeping its never-throws contract for other callers. **Check:** in
 `src/lib/gdpr/deletion.test.ts`, assert the audit row is written through the transaction client
 (and not the global client) and is absent when a later step throws.
+
+- [x] Fixed (done 2026-12-25): `audit()` takes an optional second argument, the client to
+  write with (`AuditClient`, default `prisma`), and keeps its never-throws contract.
+  `deleteUserData()` passes the transaction's `tx`, so the erasure audit row commits or rolls
+  back with steps 1-7. Covered by 2 tests in `src/lib/gdpr/deletion.test.ts` and 2 in
+  `src/lib/audit/logger.test.ts` (3 fail on the old code). Side effect to know: because the
+  row now shares the transaction, a failed audit write aborts the Postgres transaction and
+  the erasure rolls back instead of completing unlogged.

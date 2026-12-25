@@ -64,15 +64,20 @@ export async function deleteUserData(userId: string, organizationId: string): Pr
       },
     });
 
-    // 6. Audit log (before user is deleted, so we still have the userId)
-    await audit({
-      organizationId,
-      userId,
-      action: "DELETE",
-      resourceType: "user",
-      resourceId: userId,
-      metadata: { reason: "gdpr_right_to_erasure" },
-    });
+    // 6. Audit log (before user is deleted, so we still have the userId).
+    //    Written through `tx` so it rolls back with the erasure: an audit row
+    //    saying the user was erased must not survive a failed step 7.
+    await audit(
+      {
+        organizationId,
+        userId,
+        action: "DELETE",
+        resourceType: "user",
+        resourceId: userId,
+        metadata: { reason: "gdpr_right_to_erasure" },
+      },
+      tx,
+    );
 
     // 7. Anonymize the User record (preserve row for FK integrity on BillingEvent etc.)
     await tx.user.update({
