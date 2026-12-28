@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { streamText, type ModelMessage } from "ai";
 import { requireUser } from "@/lib/auth/session";
-import { getActiveOrgId } from "@/lib/auth/org-context";
+import { getActiveOrgId, getOrgMembership } from "@/lib/auth/org-context";
 import { prisma } from "@/lib/prisma";
 import { resolveModel } from "@/lib/ai/llm";
 import { checkBudget, recordTokenUsage } from "@/lib/ai/cost";
@@ -39,6 +39,15 @@ export async function POST(req: NextRequest) {
     const orgId = await getActiveOrgId();
     if (!orgId) throw new AppError("NO_ACTIVE_ORG");
 
+    // The active-org cookie is only a selector: it is set by /api/org/switch
+    // after a membership check, but it lives for a year and is never cleared
+    // when a member is removed or suspended. Re-check ACTIVE membership on
+    // every request, before anything is written or spent against the org.
+    const membership = await getOrgMembership(session.user.id, orgId);
+    if (!membership) {
+      throw new AppError("FORBIDDEN", "You are not a member of this organization");
+    }
+
     // 0. Rate limit - throws AppError("RATE_LIMITED") → HTTP 429.
     //
     // Deliberately the first thing after the org is known, ahead of body
@@ -68,7 +77,10 @@ export async function POST(req: NextRequest) {
     // 2. Resolve or create the conversation
     let conversation = input.conversationId
       ? await prisma.conversation.findFirst({
-          where: { id: input.conversationId, organizationId: orgId },
+          // Scoped to the caller, as /dashboard/chat does: another member's
+          // conversation id must not let you append to (and read back through
+          // the model) their history. An unknown id starts a new conversation.
+          where: { id: input.conversationId, organizationId: orgId, userId: session.user.id },
         })
       : null;
 

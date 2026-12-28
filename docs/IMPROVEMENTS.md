@@ -6,7 +6,7 @@ cycles rather than the easiest one.
 
 **Status (2026-10-14):** items 1–8 (first numbering) are done, and so are items 6 and 7
 (re-numbered: `metering.ts` coverage, done 2026-10-02; `dispatcher.ts` coverage, done
-2026-10-14). Open, in priority order (2026-12-21): item 22, then items 19 and 12 (both need owner judgment); item 21 done 2026-12-21, item 16 done 2026-12-07, item 17 done 2026-12-11, item 18 done 2026-12-14, item 20 done 2026-12-18. Items 9, 10, 11, 13, 14 and 15 are done. Item 7 (rate limiting, first numbering) was
+2026-10-14). Open, in priority order (2026-12-28): items 24, 25, 26, 27, then items 19 and 12 (both need owner judgment); item 23 done 2026-12-28, item 22 done 2026-12-25, item 21 done 2026-12-21, item 16 done 2026-12-07, item 17 done 2026-12-11, item 18 done 2026-12-14, item 20 done 2026-12-18. Items 9, 10, 11, 13, 14 and 15 are done. Item 7 (rate limiting, first numbering) was
 done 2026-09-04 but **only for `/api/chat`**; the other three unprotected routes it names are
 still open — see the item for the carried-forward scope note.
 
@@ -509,3 +509,66 @@ fails, the transaction rolls back but the audit log still says the user was eras
   `src/lib/audit/logger.test.ts` (3 fail on the old code). Side effect to know: because the
   row now shares the transaction, a failed audit write aborts the Postgres transaction and
   the erasure rolls back instead of completing unlogged.
+
+## 23. ~~`/api/chat` never checks that the caller is a member of the active org, and opens any conversation in it~~ ✅   `source: code`
+
+`src/app/api/chat/route.ts` read the org from the `active-org-id` cookie and went straight to
+rate limiting, saving the message, the budget check and the LLM call. The cookie is set by
+`/api/org/switch` after a membership check, but it lasts a year and nothing clears it when a
+member is removed (`removeMemberAction`) or suspended, so a former member kept chatting with
+the org's agents on the org's budget. Every Server Action re-checks membership; this route was
+the one that did not. Separately, `conversationId` was resolved by `organizationId` only, while
+`/dashboard/chat` scopes the same lookup to `userId`: any member could post another member's
+conversation id, append to it, and have its last messages replayed to the model.
+**Fix:** `getOrgMembership(userId, orgId)` (ACTIVE only) before anything is written, 403
+otherwise; add `userId` to the conversation lookup (an unknown id starts a new conversation,
+as before). **Check:** route test: a null membership returns 403 with no rate-limit hit, no
+write, no budget check and no stream; another user's conversation id starts a fresh
+conversation owned by the caller.
+
+- [x] Fixed (done 2026-12-28): both changes above. Covered by `src/app/api/chat/route.test.ts`
+  (4 tests, all 4 fail on the old code). Not changed, needs owner judgment: VIEWER has no
+  `conversations:create` in `DEFAULT_PERMISSIONS` but can still chat; enforcing it would
+  lock existing viewers out of the chat page.
+
+## 24. `deleteWebhookAction` has no permission check   `source: code`
+
+`src/app/dashboard/settings/webhooks/actions.ts`: `createWebhookAction()` requires
+`webhooks:create`, but `deleteWebhookAction()` only scopes the delete to the active org and
+never looks at the caller's role. Any member, a VIEWER included, can post the form (or call
+the Server Action directly) and delete the org's webhook endpoints, silently stopping delivery
+to the customer's integrations. Same shape as item 20. **Fix:** look up the caller's
+membership and require `webhooks:delete` (ADMIN via `webhooks:*`, OWNER via `*`); hide the
+button on the page for roles without it. **Check:** action test where VIEWER and MEMBER are
+refused and `webhookEndpoint.delete` is not called; ADMIN and OWNER still delete.
+
+## 25. Chat history sends the *oldest* 20 messages, so long conversations lose the current one   `source: code`
+
+`src/app/api/chat/route.ts`, step 4: `message.findMany({ orderBy: { createdAt: "asc" }, take: 20 })`
+under a comment saying "last 20 messages". With `asc` + `take` Prisma returns the first 20.
+From the 21st message on, the model gets the opening of the conversation and never sees the
+user message that was just saved, so it answers something said long ago. **Fix:** order
+`desc`, `take: 20`, then reverse before mapping. **Check:** route test with 25 stored messages
+(mock `findMany` honouring `orderBy`/`take`): the `messages` passed to `streamText` are the
+latest 20 in chronological order and end with the new user message.
+
+## 26. Server Actions' RBAC checks ignore membership status   `source: code`
+
+Every action in `src/app/dashboard/**/actions.ts` authorizes with
+`prisma.membership.findUnique(...)` then `can(membership.role, …)`, without checking
+`membership.status`. `MembershipStatus` has `SUSPENDED` and `INVITED`, and
+`getOrgMembership()` (`src/lib/auth/org-context.ts`) deliberately returns null for both, but
+the actions don't use it: a SUSPENDED admin can still create API keys, invite members, edit
+agents and remove members. **Fix:** switch the actions to `getOrgMembership()` (or
+`requireUserWithPermission()`), keeping their error messages. **Check:** per-action tests where
+a SUSPENDED membership with an allowed role is refused and nothing is written.
+
+## 27. An expired invitation blocks re-inviting that email forever   `source: code`
+
+`inviteMemberAction()` refuses with "An invitation is already pending for this email" when
+`invitation.findFirst({ email, organizationId, acceptedAt: null })` finds a row, with no
+`expiresAt` filter. Invitations expire after 7 days and nothing in `src/` deletes or accepts
+them, so after expiry the email can never be invited again from the UI. **Fix:** add
+`expiresAt: { gt: new Date() }` to the pending check (and optionally show expired invites as
+such on the members page). **Check:** action test: an existing unaccepted invitation with
+`expiresAt` in the past lets a new one be created; one in the future still blocks.
