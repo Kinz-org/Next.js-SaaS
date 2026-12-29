@@ -37,7 +37,7 @@
     "@ai-sdk/anthropic": "^4.0.87",
     "@ai-sdk/google": "^4.0.149",
     "@ai-sdk/openai": "^4.0.129",
-    "@ai-sdk/react": "^1.0.0",
+    "@ai-sdk/react": "^4.0.216",
     "@hookform/resolvers": "^7.0.29",
     "@lemonsqueezy/lemonsqueezy.js": "^4.0.0",
     "@paralleldrive/cuid2": "^3.3.0",
