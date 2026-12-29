@@ -19,7 +19,7 @@ export function stripe(): Stripe {
   }
 
   _stripe = new Stripe(key, {
-    apiVersion: "2026-11-18.endive",
+    apiVersion: "2026-12-16.endive",
     typescript: true,
     appInfo: {
       name: "Next.js SaaS Boilerplate",
